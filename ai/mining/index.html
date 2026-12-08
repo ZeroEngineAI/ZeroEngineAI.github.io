@@ -62,7 +62,22 @@ hr{border:none;border-top:1px solid var(--line);margin:28px 0}
 .latest-title{margin:0 0 6px}
 .latest-title a{font-size:18px;font-weight:600}
 .latest-excerpt{font-size:15px;line-height:1.75;color:#4d5156;margin:0 0 8px}
-@media (max-width:600px){.hero{padding-top:44px}.hero-logo .logo-svg{width:252px}.bar{gap:8px;padding:12px 0}nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;padding:6px 8px}h1{font-size:24px}h2{font-size:19px}}
+.greet{font-size:20px;font-weight:600;margin:22px 0 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:640px;margin:16px auto 0}
+.chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink);background:#fff}
+.chip:hover{border-color:#999;text-decoration:none}
+.feed{max-width:640px;margin:56px auto 0;text-align:left}
+.feed h2{font-size:15px;color:var(--muted);font-weight:600;border-bottom:none;margin:0 0 10px;padding-bottom:0}
+.feed h2 a{font-size:13px;font-weight:400;float:right}
+.feed ul{list-style:none;margin:0;padding:0}
+.feed li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.6}
+.feed .d{color:var(--muted);font-size:13px;margin-right:10px;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:640px;margin:40px auto 0;text-align:left}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;color:var(--ink);display:block}
+.card:hover{border-color:#999;text-decoration:none}
+.card strong{font-size:17px;display:block;margin-bottom:4px}
+.card span{font-size:14px;color:var(--muted);line-height:1.6}
+@media (max-width:600px){.hero{padding-top:44px}.hero-logo .logo-svg{width:252px}.bar{gap:8px;padding:12px 0}nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;padding:6px 8px}h1{font-size:24px}h2{font-size:19px}.cards{grid-template-columns:1fr}.greet{font-size:18px}}
 .deal{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
 .deal h3{margin:0 0 4px}
 .deal .tags{font-size:13px;color:var(--muted);margin:2px 0 8px}
@@ -127,7 +142,7 @@ footer p{margin:4px 0}
 </div></header>
 <main><div class="wrap">
 <h1>GitHub 挖矿</h1><nav class="invtabs"><a href="/ai/">AI 首页</a><a href="/ai/frontier/">前沿</a><a href="/ai/mining/" class="active">GitHub 挖矿</a><a href="/ai/robot/">机器人</a><a href="/ai/free/">免费资源</a></nav>
-<p>值得小团队研究应用的开源项目短名单：轻量、免费、无重运维优先。调研日期：2026-11-18；方法：逐项打开 GitHub 仓库页核对 stars 与 license，用仓库 README 与 Release 记录判断活跃度；stars 数为 2026-11-18 快照，之后会变化。</p>
+<p>值得小团队研究应用的开源项目短名单：轻量、免费、无重运维优先。首批调研日期：2026-11-18；方法：逐项打开 GitHub 仓库页核对 stars 与 license，用仓库 README 与 Release 记录判断活跃度；stars 数为各批核实日快照，之后会变化。第 2 批（ROS 2 与具身）于 2026-11-26 重核。</p>
 <h2>内容与文档管线</h2>
 <div class="deal"><h3><a href="https://github.com/microsoft/markitdown">microsoft/markitdown</a> <span class="badge">接</span></h3>
 <p>把 PDF、Word、PPT、Excel、HTML 等文件转成供 LLM 使用的 Markdown，轻量无模型。</p>
@@ -184,6 +199,36 @@ footer p{margin:4px 0}
 <p>面向通用机器人与具身 AI 学习的仿真平台，统一多物理引擎、写实渲染器与跨平台编译器。</p>
 <p>Stars 30253（2026-11-18 快照）· License：Apache-2.0 · 最近更新：1.4.7（2026-11-17，PyPI 记录）。</p>
 <p>理由：功能全但体量大、重 GPU，超出当前免费轻量栈，先跟踪；MuJoCo 已能覆盖仿真评估需求。</p></div>
+<h2>第 2 批：ROS 2 与具身（2026-11-26 重核）</h2>
+<p>ROS 2 当前 LTS 为 Lyrical Luth（2026-05-22 发布，支持至 2031-05），Kilted Kaiju 即将退役。以下 stars 为 2026-11-26 仓库页显示的缩写数。</p>
+<div class="deal"><h3><a href="https://github.com/ros2/ros2">ros2/ros2</a> <span class="badge">接</span></h3>
+<p>ROS 2 源码树的元仓库（.repos 清单），是盘点的总入口，不是一个可直接安装的工具。</p>
+<p>Stars 约 6.4k（2026-11-26）· License：本仓无 LICENSE 字段；各子包多为 Apache-2.0 · 未归档。</p>
+<p>理由：只作入口与盘点参考，不部署、不从源码编译。</p></div>
+<div class="deal"><h3><a href="https://github.com/moveit/moveit2">moveit/moveit2</a> <span class="badge">接</span></h3>
+<p>ROS 2 的运动规划框架（机械臂规划、碰撞检测、抓取）。</p>
+<p>Stars 约 2.1k（2026-11-26）· License：BSD-3-Clause · 最近提交 2026-11-25 · 未归档。</p>
+<p>理由：ROS 2 机器人应用的标准件；只做内容与仿真评估，不买硬件、不碰真机。</p></div>
+<div class="deal"><h3><a href="https://github.com/ros-controls/ros2_control">ros-controls/ros2_control</a> <span class="badge">接</span></h3>
+<p>ROS 2 通用控制框架（控制器、硬件接口），是 MoveIt 之下的控制层。</p>
+<p>Stars 约 1.1k（2026-11-26）· License：Apache-2.0 · 最近提交 2026-11-25 · 未归档。</p>
+<p>理由：与 MoveIt 成套出现；只研究、不部署真机。</p></div>
+<div class="deal"><h3><a href="https://github.com/ros2/ros2_documentation">ros2/ros2_documentation</a> <span class="badge">接</span></h3>
+<p>ROS 2 官方文档源码（docs.ros.org 的内容源）。</p>
+<p>Stars 约 1.1k（2026-11-26）· License：CC-BY-4.0 · 最近提交 2026-11-23 · 未归档。</p>
+<p>理由：盘点与写稿的权威来源；它是文档不是代码，引用时注明来源。</p></div>
+<div class="deal"><h3><a href="https://github.com/gazebosim/gz-sim">gazebosim/gz-sim</a> <span class="badge">接</span></h3>
+<p>Gazebo 开源机器人仿真器，ROS 2 的默认仿真器之一。</p>
+<p>Stars 约 1.6k（2026-11-26）· License：Apache-2.0 · 最近提交 2026-11-25 · 未归档。</p>
+<p>理由：只跟踪与写内容；仿真评估仍优先首批已接的 MuJoCo（轻、CPU 可跑），不从源码编译 Gazebo。</p></div>
+<div class="deal"><h3><a href="https://github.com/google-deepmind/open_x_embodiment">google-deepmind/open_x_embodiment</a> <span class="badge">接</span></h3>
+<p>Open X-Embodiment 机器人数据集的加载代码与示例；数据本身不在这个仓里，须另取。</p>
+<p>Stars 约 2.1k（2026-11-26）· License：Apache-2.0 · 最近提交 2025-11-05（代码已一年多未更新）· 未归档。</p>
+<p>理由：具身数据集方向的代表性来源，只作参考。</p></div>
+<div class="deal"><h3><a href="https://github.com/foxglove/studio">foxglove/studio</a> <span class="badge">不接</span></h3>
+<p>一个已归档的旧仓，不是现在可用的 Foxglove Studio。</p>
+<p>Stars 93 · 无许可证显示 · 已归档（2024-07-18）。</p>
+<p>理由：已归档，不要当成正主收录；如以后要补可视化工具，须另找当前活跃的官方仓再核实。</p></div>
 <p>注：本页只收录已核实事实；是否接入以上项目，由团队另行决定，接入前须再核对各仓库当前的 license 与版本。</p>
 
 </div></main>

@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "updated": "2026-11-22",
+  "updated": "2026-12-09",
   "answers": [
     {
       "id": "ai-news",
       "title": "今天 AI 有什么新消息",
-      "text": "今天 AI 的新消息（本站前沿页最新 5 条）：\n- 11 月 21 日：DeepSeek V1 作者张博（Tony Zhang）开源本地个人 Agent Linger（11 月 10 日首发，近日出圈…\n- 11 月 20 日：XDOF 公布 GPT-6.2 Astra 在 Ember-0 具身基准的实测：16 项任务平均成功率 19.6% 升至 41.…\n- 11 月 20 日：OpenAI 将 GPT-Live-1.1 接入 API：全双工语音模型，v1/live/sessions，$0.05/分钟（活…\n- 11 月 20 日：Thinking Machines 发布 Inkling 2 Mini：26.4B 参数循环 MoE（3.4B 激活，循环后等效…\n- 11 月 20 日：腾讯发布混元 Hy4 正式版开源权重：770B 总参数/49B 激活 MoE，1M 上下文（1,048,576），含 Hy4、H…\n\n完整时间线见 [AI 前沿](/ai/frontier/)",
+      "text": "今天 AI 的新消息（本站前沿页最新 5 条）：\n- 12 月 7 日：NVIDIA 在 NeurIPS 2026 发布开源推理模型家族 Nemotron-Cascade，并获大会最佳论文（Main …\n- 11 月 26 日：NVIDIA 开源文档解析模型 Nemotron 3.5 Parse 的三套训练数据（Synthetic Charts V1 约…\n- 11 月 24 日：PrismML 发布 Ternary Bonsai 2.5 27B：基于 Qwen3.8 27B 的三值量化模型，PTQ1_0 …\n- 11 月 21 日：DeepSeek V1 作者张博（Tony Zhang）开源本地个人 Agent Linger（11 月 10 日首发，近日出圈…\n- 11 月 20 日：XDOF 公布 GPT-6.2 Astra 在 Ember-0 具身基准的实测：16 项任务平均成功率 19.6% 升至 41.…\n\n完整时间线见 [AI 前沿](/ai/frontier/)",
       "link": "/ai/frontier/"
     },
     {
@@ -17,7 +17,7 @@
     {
       "id": "mining",
       "title": "本周 GitHub 挖矿新发现",
-      "text": "最新一批挖矿短名单（2026-11-18 核实，13 项中 8 项标“接”）：\n- [microsoft/markitdown](https://github.com/microsoft/markitdown)：文件转 Markdown，轻量无模型\n- [adbar/trafilatura](https://github.com/adbar/trafilatura)：网页正文抽取，无需数据库\n- [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub)：任意网站生成 RSS，中文源覆盖广\n- [BerriAI/litellm](https://github.com/BerriAI/litellm)：100+ 家 LLM 统一成 OpenAI 兼容接口\n- [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai)：类型安全的 Python Agent 框架\n- [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo)：提示词与 RAG 评测，本地运行\n- [huggingface/lerobot](https://github.com/huggingface/lerobot)：机器人模型与数据集，仿真评估\n- [google-deepmind/mujoco](https://github.com/google-deepmind/mujoco)：物理仿真引擎，CPU 可跑\n\n完整短名单与不接理由见 [GitHub 挖矿](/ai/mining/)",
+      "text": "挖矿短名单中标“接”的项目（首批 2026-11-18 核实；第 2 批 ROS 2 与具身 2026-11-26 重核）：\n- [microsoft/markitdown](https://github.com/microsoft/markitdown)：文件转 Markdown，轻量无模型\n- [adbar/trafilatura](https://github.com/adbar/trafilatura)：网页正文抽取，无需数据库\n- [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub)：任意网站生成 RSS，中文源覆盖广\n- [BerriAI/litellm](https://github.com/BerriAI/litellm)：100+ 家 LLM 统一成 OpenAI 兼容接口\n- [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai)：类型安全的 Python Agent 框架\n- [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo)：提示词与 RAG 评测，本地运行\n- [huggingface/lerobot](https://github.com/huggingface/lerobot)：机器人模型与数据集，仿真评估\n- [google-deepmind/mujoco](https://github.com/google-deepmind/mujoco)：物理仿真引擎，CPU 可跑\n- [ros2/ros2](https://github.com/ros2/ros2)：ROS 2 盘点总入口，只作参考\n- [moveit/moveit2](https://github.com/moveit/moveit2)：ROS 2 运动规划框架，仿真评估\n- [ros-controls/ros2_control](https://github.com/ros-controls/ros2_control)：ROS 2 控制框架，只研究\n- [ros2/ros2_documentation](https://github.com/ros2/ros2_documentation)：ROS 2 官方文档源码\n- [gazebosim/gz-sim](https://github.com/gazebosim/gz-sim)：Gazebo 仿真器，只跟踪\n- [google-deepmind/open_x_embodiment](https://github.com/google-deepmind/open_x_embodiment)：具身数据集加载代码，数据另取\n\n完整短名单与不接理由见 [GitHub 挖矿](/ai/mining/)",
       "link": "/ai/mining/"
     },
     {
