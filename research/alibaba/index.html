@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阿里巴巴深度调研：云在爆发，电商在供血，自由现金流在失血 · 零擎智能 ZeroEngineAI</title>
+<meta name="description" content="阿里巴巴 9988.HK 深度调研：AI云+53%与14.5%利润率、电商利润修复、capex与FCF、3800亿投入与81.45港元估值">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#1a1d21;--muted:#6b7280;--line:#e3e6ea;--bg:#f2f4f7;--card:#fff;--soft:#f7f8fa;--accent:#b91c1c;--link:#1d4ed8;--up:#d92d20;--down:#079455;--navy:#0d1526;--gold:#f5b301}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:15px}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.bar{display:flex;align-items:center;gap:20px;padding:0;min-height:52px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:700;font-size:16px;padding:10px 0}
+.brand:hover{text-decoration:none}
+.brand small{font-size:12px;font-weight:600;color:var(--gold)}
+.logo-svg{display:block}
+.brand .logo-svg{height:20px;width:auto;filter:invert(1)}
+nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+nav a{color:#cbd5e1;padding:8px 13px;font-size:14.5px;font-weight:500;border-radius:6px}
+nav a:hover{color:#fff;text-decoration:none;background:rgba(255,255,255,.08)}
+nav a.active{color:#fff;font-weight:700;background:var(--accent)}
+nav a.chatlink{border:1px solid rgba(255,255,255,.35);margin-left:8px}
+.ticker{background:#131f38;color:#94a3b8;font-size:12.5px;padding:5px 0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.ticker::-webkit-scrollbar{display:none}
+.ticker b{color:#e2e8f0;font-weight:600}
+.ticker .up{color:#ff6b5e}.ticker .down{color:#2fd08c}
+main{padding:18px 0 40px}
+main .wrap{background:transparent}
+h1{font-size:25px;line-height:1.3;margin:4px 0 8px}
+h2{font-size:18px;margin:26px 0 12px;padding:8px 12px;background:var(--navy);color:#fff;border-radius:6px;display:flex;justify-content:space-between;align-items:center}
+h2 a{color:var(--gold);font-size:13px;font-weight:500}
+h3{font-size:16px;margin:18px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px;display:block;overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;white-space:nowrap}
+tr:nth-child(even) td{background:#fafbfc}
+blockquote{margin:12px 0;padding:10px 14px;background:#fff8e6;border-left:3px solid var(--gold);color:#5b4a00;border-radius:0 6px 6px 0}
+hr{border:none;border-top:1px solid var(--line);margin:24px 0}
+.meta{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+.back{font-size:13.5px}
+.src{font-size:12.5px;color:var(--muted)}
+/* 首页仪表盘 */
+.dash{background:linear-gradient(135deg,#0d1526,#1b2b4d);color:#fff;border-radius:12px;padding:22px 22px 18px;margin-bottom:16px}
+.dash h1{font-size:24px;margin:0 0 4px}
+.dash .sub{color:#a8b6cc;font-size:14px;margin:0 0 14px}
+.dash .sub b{color:var(--gold)}
+.searchbox{display:flex;align-items:center;gap:10px;background:#fff;border-radius:8px;padding:0 14px;height:46px;max-width:640px}
+.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;color:var(--ink);font-size:15px}
+.searchbox button{border:0;background:var(--accent);color:#fff;border-radius:6px;padding:6px 16px;font-size:14px;cursor:pointer;font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:13px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 13px;color:#e2e8f0}
+.chip:hover{border-color:var(--gold);color:var(--gold);text-decoration:none}
+.entries{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:6px}
+.entry{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:14px 16px;color:var(--ink);display:block}
+.entry:hover{text-decoration:none;box-shadow:0 4px 14px rgba(13,21,38,.1)}
+.entry strong{font-size:16.5px;display:block;margin-bottom:3px}
+.entry span{font-size:13px;color:var(--muted);line-height:1.55;display:block}
+.entry .n{font-size:22px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.feed{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 18px 16px}
+.feed h2{margin-left:-18px;margin-right:-18px;border-radius:0}
+.feed h2:first-child{margin-top:0;border-radius:12px 12px 0 0}
+.feed ul{list-style:none;margin:0;padding:0}
+.feed li{padding:9px 2px;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.6}
+.feed li:last-child{border-bottom:none}
+.feed .d{color:var(--muted);font-size:12.5px;margin-right:8px;white-space:nowrap}
+/* 榜单卡片 */
+.deal{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:13px 16px;margin:10px 0}
+.deal h3{margin:0 0 5px;font-size:16.5px}
+.deal h3 a{color:var(--ink)}
+.deal p{margin:5px 0;font-size:14.5px}
+.deal .tags{font-size:12.5px;color:var(--muted)}
+a.deal{display:block;color:var(--ink);cursor:pointer}
+a.deal:hover{text-decoration:none;box-shadow:0 4px 14px rgba(13,21,38,.12);border-left-color:#b91c1c}
+a.deal h3{color:var(--accent)}
+.deal .more{color:#b91c1c;font-weight:700;font-size:13.5px;margin-top:8px}
+.badge{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:20px;background:#fef2f2;color:var(--accent);margin-left:8px;vertical-align:middle;font-weight:600}
+.badge.expired{background:#f1f5f9;color:#64748b}
+.badge.info{background:#fff7e6;color:#9a6b00}
+.risk{font-size:13px;color:#8a5a00;background:#fffaf0;border:1px solid #f0e2c0;border-radius:6px;padding:8px 12px;margin-top:8px}
+.catnav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.catnav a{font-size:13px;border:1px solid var(--line);border-radius:20px;padding:4px 12px;color:var(--ink);background:var(--card)}
+.catnav a:hover{border-color:var(--accent);text-decoration:none}
+.invtabs{display:flex;gap:2px;border-bottom:2px solid var(--line);margin:6px 0 16px;overflow-x:auto;background:var(--card);border-radius:8px 8px 0 0;padding:0 8px}
+.invtabs a{font-size:14.5px;padding:9px 14px;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-2px}
+.invtabs a:hover{text-decoration:none;color:var(--ink)}
+.invtabs a.active{color:var(--accent);font-weight:700;border-bottom-color:var(--accent)}
+.archivelist{list-style:none;padding:0}
+.archivelist li{padding:9px 0;border-bottom:1px solid var(--line)}
+.archivelist .d{color:var(--muted);font-size:12.5px;margin-right:8px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:15px 17px;color:var(--ink);display:block}
+.card:hover{box-shadow:0 4px 14px rgba(13,21,38,.1);text-decoration:none}
+.card strong{font-size:16.5px;display:block;margin-bottom:4px}
+.card span{font-size:13.5px;color:var(--muted);line-height:1.6}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.quote{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+a.quote{color:var(--ink);display:block}
+a.quote:hover{box-shadow:0 4px 14px rgba(13,21,38,.1);text-decoration:none}
+.qdetail{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.qdetail .qprice{font-size:30px}
+.qrow{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-top:1px solid var(--line)}
+.qrow span:first-child{color:var(--muted)}
+.qname{font-size:14px;font-weight:600}
+.qmarket{font-size:12px;font-weight:400;color:var(--muted);margin-left:6px}
+.qprice{font-size:20px;font-weight:700;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.qchg{font-size:13px;font-variant-numeric:tabular-nums;font-weight:600}
+.qchg.up,.up{color:var(--up)}.qchg.down,.down{color:var(--down)}.qchg.flat{color:var(--muted)}
+.quotes-loading,.quotes-note{color:var(--muted);font-size:13px}
+.hero{text-align:left;padding:0}
+.hero-logo .logo-svg{width:280px;height:auto}
+.tagline{color:var(--muted)}
+.greet{font-size:18px;font-weight:600}
+.dir-b{color:#1d4ed8;font-weight:600}.dir-r{color:var(--up);font-weight:600}.dir-g{color:var(--down);font-weight:600}
+.latest,.product{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:15px 18px;margin:14px 0}
+.latest h2{background:none;color:var(--ink);padding:0;margin-top:0}
+.latest-title a{font-size:17px;font-weight:600;color:var(--ink)}
+.latest-excerpt{font-size:14.5px;color:#4b5563}
+.about-logo .logo-svg{width:200px;height:auto}
+.notfound{text-align:center;padding:48px 0}
+.notfound-logo .logo-svg{width:180px;height:auto;margin:0 auto 20px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+footer{background:var(--navy);color:#94a3b8;font-size:13px;padding:24px 0 32px;text-align:center;margin-top:10px}
+footer p{margin:4px 0}
+.footlinks{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.footlinks a{color:#cbd5e1;font-size:13px}
+@media (max-width:760px){.entries{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%;margin-left:0}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;padding:7px 10px}h1{font-size:21px}.dash h1{font-size:20px}.feed{padding:4px 13px 12px}.feed h2{margin-left:-13px;margin-right:-13px}body{font-size:14.5px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/" aria-label="ZeroEngineAI 首页"><svg class="logo-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -1011 6286 1364">
+<title>ZeroEngineAI</title>
+<desc>ZeroEngineAI logotype, Nunito Bold. ZeroEngine blue #4285F4 with capital E green #34A853, AI red #EA4335. Letters are outlines; no font required.</desc>
+<path d="M106,0 Q81,0 65.5,10 Q50,20 44.5,37.5 Q39,55 44.5,76.5 Q50,98 67,121 L449,639 L449,598 L96,598 Q68,598 53.5,612 Q39,626 39,652 Q39,678 53.5,691.5 Q68,705 96,705 L510,705 Q535,705 550.5,695 Q566,685 571.5,668 Q577,651 571.5,629 Q566,607 549,584 L167,67 L167,107 L535,107 Q563,107 577.5,93.5 Q592,80 592,54 Q592,28 577.5,14 Q563,0 535,0 Z" fill="#4285F4" transform="translate(0.00,0) scale(1,-1)"/>
+<path d="M306,-10 Q223,-10 163,21 Q103,52 70.5,109 Q38,166 38,244 Q38,320 69.5,377 Q101,434 156.5,466.5 Q212,499 283,499 Q335,499 376.5,482 Q418,465 447.5,433 Q477,401 492.5,355.5 Q508,310 508,253 Q508,235 495.5,225.5 Q483,216 460,216 L139,216 L139,288 L420,288 L404,273 Q404,319 390.5,350 Q377,381 351.5,397.5 Q326,414 288,414 Q246,414 216.5,394.5 Q187,375 171.5,339.5 Q156,304 156,255 L156,248 Q156,166 194.5,125.5 Q233,85 308,85 Q334,85 366.5,91.5 Q399,98 428,114 Q449,126 465,124.5 Q481,123 490.5,113 Q500,103 502,88.5 Q504,74 496.5,59 Q489,44 471,33 Q436,11 390.5,0.5 Q345,-10 306,-10 Z" fill="#4285F4" transform="translate(605.00,0) scale(1,-1)"/>
+<path d="M129,-8 Q98,-8 81.5,8.5 Q65,25 65,56 L65,434 Q65,465 81,481 Q97,497 126,497 Q155,497 171,481 Q187,465 187,434 L187,371 L177,371 Q191,431 232,462 Q273,493 341,499 Q362,501 374.5,488.5 Q387,476 389,450 Q391,425 377.5,409.5 Q364,394 337,391 L315,389 Q254,383 223,351.5 Q192,320 192,263 L192,56 Q192,25 176,8.5 Q160,-8 129,-8 Z" fill="#4285F4" transform="translate(1132.00,0) scale(1,-1)"/>
+<path d="M288,-10 Q212,-10 156,21 Q100,52 69,109.5 Q38,167 38,245 Q38,304 55.5,350.5 Q73,397 106,430.5 Q139,464 185,481.5 Q231,499 288,499 Q364,499 420,468 Q476,437 507,380 Q538,323 538,245 Q538,186 520.5,139 Q503,92 470,58.5 Q437,25 391,7.5 Q345,-10 288,-10 Z M288,85 Q325,85 353,103 Q381,121 396.5,156.5 Q412,192 412,245 Q412,325 378,364.5 Q344,404 288,404 Q251,404 223,386.5 Q195,369 179.5,333.5 Q164,298 164,245 Q164,166 198,125.5 Q232,85 288,85 Z" fill="#4285F4" transform="translate(1524.00,0) scale(1,-1)"/>
+<path d="M145,0 Q112,0 94.5,17.5 Q77,35 77,68 L77,637 Q77,670 94.5,687.5 Q112,705 145,705 L502,705 Q527,705 540.5,692 Q554,679 554,655 Q554,630 540.5,616.5 Q527,603 502,603 L200,603 L200,409 L480,409 Q506,409 519,396 Q532,383 532,358 Q532,333 519,320 Q506,307 480,307 L200,307 L200,102 L502,102 Q527,102 540.5,89 Q554,76 554,51 Q554,26 540.5,13 Q527,0 502,0 Z" fill="#34A853" transform="translate(2092.00,0) scale(1,-1)"/>
+<path d="M127,-8 Q97,-8 81,8.5 Q65,25 65,56 L65,434 Q65,465 81,481 Q97,497 126,497 Q155,497 171,481 Q187,465 187,434 L187,366 L176,391 Q198,444 244.5,471.5 Q291,499 350,499 Q409,499 447,477 Q485,455 504,410.5 Q523,366 523,298 L523,56 Q523,25 507,8.5 Q491,-8 461,-8 Q431,-8 414.5,8.5 Q398,25 398,56 L398,292 Q398,349 376.5,375 Q355,401 310,401 Q255,401 222.5,366.5 Q190,332 190,275 L190,56 Q190,-8 127,-8 Z" fill="#4285F4" transform="translate(2689.00,0) scale(1,-1)"/>
+<path d="M293,-190 Q239,-190 188.5,-180 Q138,-170 97,-149 Q78,-139 71.5,-125 Q65,-111 67.5,-96.5 Q70,-82 79.5,-71 Q89,-60 103,-56 Q117,-52 132,-60 Q176,-82 215.5,-88.5 Q255,-95 283,-95 Q350,-95 383.5,-62.5 Q417,-30 417,34 L417,124 L426,124 Q411,73 363.5,42.5 Q316,12 256,12 Q190,12 141,42.5 Q92,73 65,128 Q38,183 38,256 Q38,311 53.5,355.5 Q69,400 97.5,432 Q126,464 166.5,481.5 Q207,499 256,499 Q318,499 364.5,468.5 Q411,438 425,388 L415,363 L415,434 Q415,465 431.5,481 Q448,497 477,497 Q507,497 523,481 Q539,465 539,434 L539,49 Q539,-70 476,-130 Q413,-190 293,-190 Z M290,107 Q329,107 357,125 Q385,143 400.5,176.5 Q416,210 416,256 Q416,325 382,364.5 Q348,404 290,404 Q251,404 223,386 Q195,368 179.5,335 Q164,302 164,256 Q164,187 198,147 Q232,107 290,107 Z" fill="#4285F4" transform="translate(3274.00,0) scale(1,-1)"/>
+<path d="M127,-7 Q97,-7 81,11 Q65,29 65,61 L65,428 Q65,461 81,478.5 Q97,496 127,496 Q157,496 173.5,478.5 Q190,461 190,428 L190,61 Q190,29 174,11 Q158,-7 127,-7 Z M127,589 Q92,589 72.5,606.5 Q53,624 53,655 Q53,687 72.5,704 Q92,721 127,721 Q163,721 182,704 Q201,687 201,655 Q201,624 182,606.5 Q163,589 127,589 Z" fill="#4285F4" transform="translate(3878.00,0) scale(1,-1)"/>
+<path d="M127,-8 Q97,-8 81,8.5 Q65,25 65,56 L65,434 Q65,465 81,481 Q97,497 126,497 Q155,497 171,481 Q187,465 187,434 L187,366 L176,391 Q198,444 244.5,471.5 Q291,499 350,499 Q409,499 447,477 Q485,455 504,410.5 Q523,366 523,298 L523,56 Q523,25 507,8.5 Q491,-8 461,-8 Q431,-8 414.5,8.5 Q398,25 398,56 L398,292 Q398,349 376.5,375 Q355,401 310,401 Q255,401 222.5,366.5 Q190,332 190,275 L190,56 Q190,-8 127,-8 Z" fill="#4285F4" transform="translate(4133.00,0) scale(1,-1)"/>
+<path d="M306,-10 Q223,-10 163,21 Q103,52 70.5,109 Q38,166 38,244 Q38,320 69.5,377 Q101,434 156.5,466.5 Q212,499 283,499 Q335,499 376.5,482 Q418,465 447.5,433 Q477,401 492.5,355.5 Q508,310 508,253 Q508,235 495.5,225.5 Q483,216 460,216 L139,216 L139,288 L420,288 L404,273 Q404,319 390.5,350 Q377,381 351.5,397.5 Q326,414 288,414 Q246,414 216.5,394.5 Q187,375 171.5,339.5 Q156,304 156,255 L156,248 Q156,166 194.5,125.5 Q233,85 308,85 Q334,85 366.5,91.5 Q399,98 428,114 Q449,126 465,124.5 Q481,123 490.5,113 Q500,103 502,88.5 Q504,74 496.5,59 Q489,44 471,33 Q436,11 390.5,0.5 Q345,-10 306,-10 Z" fill="#4285F4" transform="translate(4718.00,0) scale(1,-1)"/>
+<path d="M84,-8 Q60,-8 45.5,3 Q31,14 28,32.5 Q25,51 35,74 L299,659 Q312,688 330.5,700.5 Q349,713 373,713 Q396,713 414.5,700.5 Q433,688 446,659 L711,74 Q722,51 719,32 Q716,13 702,2.5 Q688,-8 665,-8 Q637,-8 621.5,5.5 Q606,19 594,47 L529,198 L583,163 L161,163 L215,198 L151,47 Q138,18 124,5 Q110,-8 84,-8 Z M371,566 L231,233 L205,265 L539,265 L514,233 L373,566 Z" fill="#EA4335" transform="translate(5260.00,0) scale(1,-1)"/>
+<path d="M141,-8 Q110,-8 93.5,9.5 Q77,27 77,58 L77,647 Q77,679 93.5,696 Q110,713 141,713 Q172,713 188.5,696 Q205,679 205,647 L205,58 Q205,27 189,9.5 Q173,-8 141,-8 Z" fill="#EA4335" transform="translate(6004.00,0) scale(1,-1)"/>
+</svg>
+<small>零擎智能</small></a>
+<nav><a href="/">首页</a><a href="/hotspots/">全球热点</a><a href="/research/" class="active">深度调研</a><a href="/github/">GitHub宝藏</a><a href="/hotspots/event-trading/">事件模型</a></nav>
+</div>
+<div class="ticker"><div class="wrap"><b>全球热点</b> · 上市公司营收拐点 · 每日早晚更新 · 深度调研 · 事件右侧模型 · 本站不构成投资建议</div></div>
+</header>
+<main><div class="wrap">
+
+<style>
+article.research{max-width:860px;margin:0 auto;font-size:15.5px;line-height:1.75}
+article.research h1{font-size:23px;line-height:1.35;margin:6px 0 6px}
+article.research .meta{margin-bottom:12px}
+.verdict{background:linear-gradient(135deg,#0d1526,#1b2b4d);color:#eef2f8;border-radius:14px;padding:18px 18px 14px;margin:14px 0}
+.verdict .vlabel{color:#f5b301;font-size:12.5px;font-weight:700;letter-spacing:.12em;margin-bottom:8px}
+.verdict p{margin:0;font-size:16px;line-height:1.7}
+.verdict strong{color:#fff}
+.verdict .vf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.verdict .vf div{background:rgba(255,255,255,.07);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.6}
+.verdict .vf b{display:block;font-size:12.5px;margin-bottom:4px}
+.verdict .vf .ok b{color:#2fd08c}.verdict .vf .no b{color:#ff8a7a}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.kpi{background:#fff;border:1px solid #e3e6ea;border-top:3px solid #b91c1c;border-radius:10px;padding:12px 10px;text-align:center}
+.kpi .n{font-size:21px;font-weight:800;color:#b91c1c;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi .l{font-size:12px;color:#6b7280;margin-top:3px;line-height:1.45}
+.toc{position:sticky;top:52px;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;background:#f2f4f7;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.toc::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;font-size:13px;font-weight:600;color:#1a1d21;background:#fff;border:1px solid #e3e6ea;border-radius:999px;padding:6px 13px}
+.toc a:hover{border-color:#b91c1c;color:#b91c1c;text-decoration:none}
+section.rs{background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:6px 18px 16px;margin:14px 0;scroll-margin-top:110px}
+section.rs h2{margin:14px -18px 12px;border-radius:0;font-size:16.5px;line-height:1.45}
+section.rs p{margin:10px 0}
+section.rs li{margin:7px 0}
+section.rs ul,section.rs ol{padding-left:20px}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px -6px;padding:0 6px}
+.tblwrap table.data{min-width:560px;margin:0}
+article.research table.data{font-size:13.5px}
+article.research .chart{margin:14px 0;padding:12px 10px 6px}
+details.fold{background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:14px 18px;margin:14px 0;scroll-margin-top:110px}
+details.fold summary{font-weight:700;font-size:15.5px;cursor:pointer;color:#0d1526;list-style:none}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::after{content:"展开 ▾";float:right;color:#b91c1c;font-size:13px;font-weight:600}
+details.fold[open] summary::after{content:"收起 ▴"}
+details.fold li{margin:7px 0}
+article.research .src{font-size:12.5px;line-height:1.6}
+@media (max-width:760px){
+ article.research{font-size:15px}
+ article.research h1{font-size:20px}
+ .verdict{padding:16px 15px 12px}.verdict p{font-size:15px}
+ .verdict .vf{grid-template-columns:1fr}
+ .kpis{grid-template-columns:repeat(2,1fr)}
+ section.rs{padding:4px 14px 14px;border-radius:12px}
+ section.rs h2{margin:12px -14px 10px;font-size:15.5px}
+ .toc{top:96px}
+}
+</style>
+<article class="research">
+<style>
+.chart{margin:18px 0;padding:14px 16px 8px;border:1px solid #e8eaed;border-radius:12px;background:#fff}
+.chart figcaption{font-weight:600;margin-bottom:8px}
+.chart-legend{font-size:13px;color:#5f6368;padding:2px 0 8px}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+table.data th,table.data td{border-bottom:1px solid #e8eaed;padding:8px 6px;text-align:left;vertical-align:top}
+table.data th{color:#5f6368;font-weight:600;white-space:nowrap}
+.down{color:#d93025;font-weight:600}.up{color:#188038;font-weight:600}.flat{color:#e37400;font-weight:600}
+.src{font-size:13px;color:#5f6368}
+</style>
+
+<p class="back"><a href="/research/">← 深度调研</a></p>
+<h1>阿里巴巴深度调研：云在爆发，电商在供血，自由现金流在失血</h1>
+<p class="meta">深度调研 Project 9 · HKEX: 9988 / NYSE: BABA · 数据截至 2026-12-21（股价为 12-18 收盘）</p>
+<div class="verdict"><div class="vlabel">核心判断</div><p><strong>阿里已不是电商公司定价，而是「电商现金牛 + 中国AI云龙头」的双引擎定价。FY27Q2（截至2026-09-30）AI云与算力收入609.73亿元同比+53%、外部客户+64%、AI产品收入179.18亿元连续13季三位数增长、云EBITA利润率升至14.5%——营收拐点已经确认，不是预期。但代价同样确认：单季资本开支504.77亿元（+60%）、自由现金流流出344.72亿元、AI实验室与应用单季亏损105.03亿元，云赚的88.38亿不够填应用端的坑。12-18收81.45港元、市值约1.62万亿港元、PE约12.6倍，股价较52周高174.20港元腰斩过半：市场买的是「投入回报率」的不确定性，不是业务本身。验证看云增速守40%+与FCF转正时点，证伪看云增速跌破20%或电商EBITA重新下滑。</strong></p><div class="vf"><div class="ok"><b>✓ 验证</b>云外部收入增速连续两季守40%以上且利润率向18–20%爬；FCF单季转正或capex环比见顶；CMR同口径增速回升至5%以上；AI应用亏损环比收窄。</div><div class="no"><b>✕ 证伪</b>云增速跌破20%或利润率跌回10%以下；FCF流出继续扩大且再融资稀释；电商EBITA同比转负；真武V900量产推迟两个季度以上。</div></div></div><div class="kpis"><div class="kpi"><div class="n">+53%</div><div class="l">AI云与算力收入<br>FY27Q2同比</div></div><div class="kpi"><div class="n">14.5%</div><div class="l">云EBITA利润率<br>88.38亿+121%</div></div><div class="kpi"><div class="n">-344.7亿</div><div class="l">单季自由现金流<br>capex 504.8亿</div></div><div class="kpi"><div class="n">81.45港元</div><div class="l">12-18收盘<br>PE约12.6倍</div></div></div>
+<p class="src">来源：阿里巴巴集团2026年9月季度业绩公告（2026-11-19，官方PDF原文）；港交所9988行情（2026-12-18收盘81.45港元、市值16221.7亿港元、PE 12.57倍、股息率1.26%）；云市场份额Omdia/IDC转述（口径不一，标注区间）；3800亿三年投入为2025-02公司宣布。估值判断为本页自算，假设明示。</p>
+
+<nav class="toc"><a href="#sec-1">总览</a><a href="#sec-2">财务拆解</a><a href="#sec-3">AI云与算力</a><a href="#sec-4">电商</a><a href="#sec-5">投入强度</a><a href="#sec-6">治理与组织</a><a href="#sec-7">竞争格局</a><a href="#sec-8">估值</a><a href="#sec-9">风险清单</a><a href="#sec-10">验证与证伪</a><a href="#sec-11">数据缺口</a></nav><section class="rs"><h2 id="sec-1">总览</h2>
+<div class="tblwrap"><table class="data"><tr><th>维度</th><th>关键指标（FY27Q2）</th><th>判断</th></tr>
+<tr><td><strong>集团</strong></td><td>营收2715.19亿（+10%）；经调整EBITA 326.36亿（+260%）；Non-GAAP净利199.09亿（+92%）</td><td class="up">收入利润双加速，低基数有贡献</td></tr>
+<tr><td><strong>AI云与算力</strong></td><td>609.73亿（+53%）；外部+64%；经常性+67%；EBITA 88.38亿（+121%），利润率14.5%</td><td class="up">全集团最强引擎，量利齐升</td></tr>
+<tr><td><strong>电商集团</strong></td><td>1972.37亿（+2%）；EBITA 388.51亿（+243%）；CMR -5%（同口径+1%）</td><td class="flat">利润修复靠即时零售减亏，收入近乎停滞</td></tr>
+<tr><td><strong>AI实验室与应用</strong></td><td>44.35亿（+51%）；EBITA亏损105.03亿（同比扩大约2倍）</td><td class="down">千问App/QwenWork烧钱期，无盈利时间表</td></tr>
+<tr><td><strong>现金流</strong></td><td>经营现金流156.90亿（+55%）；capex 504.77亿（+60%）；FCF流出344.72亿</td><td class="down">投入强度超过经营造血</td></tr>
+<tr><td><strong>资产负债表</strong></td><td>现金及流动投资4879.29亿；单季回购2.21亿美元</td><td class="flat">弹药充足，但回购力度明显收敛</td></tr>
+</table></div>
+
+</section><section class="rs"><h2 id="sec-2">1. 财务拆解：利润成色要分三层看</h2>
+<ul>
+<li>GAAP净利644.20亿元（+213%）含大额净投资收益，不是经营利润的真实增速；经营利润291.16亿（+443%）同样受去年即时零售大战低基数放大。</li>
+<li>最干净的口径是Non-GAAP净利199.09亿（+92%）与经调整EBITA 326.36亿（+260%，利润率12%，去年同期4%）——改善真实，但基数被2025年外卖大战打穿，不可线性外推。</li>
+<li>上半年口径更冷静：营收5404.72亿（+9%）、经调整EBITA 599.65亿（+25%）、Non-GAAP净利406.24亿（-7%）、FCF流出791.42亿（去年同期流出406.55亿）。单季爆发、半年平淡，说明Q2利润跳升含季节与基数因素。</li>
+<li>股权激励单季28.64亿、摊销6.56亿，是调整后EBITA与经营利润之间的主要差额——股东真实成本。</li>
+</ul>
+
+</section><section class="rs"><h2 id="sec-3">2. AI云与算力：拐点已确认，定价权在形成</h2>
+<ul>
+<li>收入609.73亿（+53%，上季+45%量级加速）；外部客户+64%，剔除算力设备销售的外部经常性收入+67%——不是卖设备冲量，是订阅/按量付费的经常性收入在加速。</li>
+<li>AI相关产品收入179.18亿，连续13个季度三位数增长，占外部经常性收入约49%，年化运行率超100亿美元（管理层口径）。客户从AI实验室训练/推理扩散到互联网、汽车、具身智能、金融、生物科技。</li>
+<li>云EBITA 88.38亿（+121%）、利润率9%→14.5%：规模效应+自研芯片+算力紧缺定价三者叠加。管理层此前给出2030年外部云收入1000亿美元、利润率20%+的目标（目标非指引）。</li>
+<li>全栈布局：平头哥真武M890超节点已放量（支持2万亿参数以上推理），下一代真武V900计划2027Q1商用；Qwen4-Max（2.4万亿参数MoE）11月发布；开源生态衍生模型数量全球领先（公司口径）。</li>
+<li>份额：中国云基础设施阿里云约36–37%居首（Omdia口径，华为约16–17%、腾讯约9%）；AI云份额领先，但MaaS调用量火山引擎占优（第三方口径）——「卖算力」领先、「卖模型调用」被字节追赶，是竞争的真实切面。</li>
+<li>定价：算力供不应求阶段云厂商掌握定价权，利润率扩张即证据；风险是供给释放后价格战重演2019–2023年云降价周期。</li>
+</ul>
+
+</section><section class="rs"><h2 id="sec-4">3. 电商：现金牛的利润在修复，增长不在</h2>
+<ul>
+<li>中国电商收入984.97亿（-5%），客户管理收入750.33亿（-5%，剔除新业务 contra 影响同口径+1%）——商家投放意愿仍弱，take rate提升空间被拼多多/抖音挤压。</li>
+<li>即时零售（淘宝闪购+盒马）收入587.57亿（+22%），单均亏损大幅收窄、客单价与非餐饮占比提升，是电商EBITA +243%的最大来源；但这是从大战亏损修复，不是新增利润池。</li>
+<li>国际电商257.23亿（-8%），速卖通受欧盟海关改革冲击，Trendyol增长部分对冲；全球批发142.60亿（+6%）利润强劲。</li>
+<li>流量质量：88VIP约6600万（双位数增长）、闲鱼DAU +23%/支付单+29%、高德峰值DAU约3.7亿（10-01）——高价值用户与高频入口在加固，但淘宝主站GMV增速未披露，无法核实份额变化。</li>
+</ul>
+
+</section><section class="rs"><h2 id="sec-5">4. 投入强度：3800亿只是起点</h2>
+<ul>
+<li>2025-02宣布三年投入超3800亿元建云与AI硬件基础设施，超过去十年总和；管理层后续称将持续追加，2032年数据中心能耗规模较2022年提升10倍、超20GW（愿景口径）。</li>
+<li>实际节奏：FY27Q2 capex 504.77亿（+60%），上半年FCF流出791亿。现金及流动投资4879亿是底气，但按当前烧钱速度，FCF转正时点取决于capex见顶时间，公司只承诺「目标FCF转正」，未给日期。</li>
+<li>融资动作（媒体转述）：2025年两度发债、2026-08港股配售募资约800亿港元投AI——从自有现金投入转向外部融资，稀释与杠杆开始计入股东成本。</li>
+<li>回购单季仅2.21亿美元，与2023–2024年大额回购期不可同日而语：资本配置已全面转向AI投入，股东回报让位。</li>
+</ul>
+
+</section><section class="rs"><h2 id="sec-6">5. 治理与组织</h2>
+<ul>
+<li>2026年6月季度起新分部结构：电商集团（国内+国际+盒马+菜鸟部分）、AI云与算力（云+平头哥）、AI实验室与应用（模型+千问App+QwenWork）、其他——组织向「AI+消费」双主线收拢，吴泳铭直管AI线。</li>
+<li>合伙人制度与同股不同权（9988为W股）不变，外部股东对资本配置的影响力有限；3800亿+追加投入的决策本质是管理层单边下注。</li>
+<li>蚂蚁集团为关联方非并表，金融科技利润不进报表；VIE结构与中概股审计/退市尾部风险为行业共性，不单独定价但压估值中枢。</li>
+</ul>
+
+</section><section class="rs"><h2 id="sec-7">6. 竞争格局</h2>
+<div class="tblwrap"><table class="data"><tr><th>战场</th><th>阿里位置</th><th>主要对手与变量</th></tr>
+<tr><td>中国AI云</td><td>份额第一，外部收入+64%</td><td>火山引擎（MaaS调用）、华为云（政企/昇腾）、腾讯云</td></tr>
+<tr><td>基础模型</td><td>Qwen开源生态领先，闭源旗舰追赶</td><td>DeepSeek、智谱、MiniMax、字节豆包；价格战压API毛利</td></tr>
+<tr><td>国内电商</td><td>CMR同口径+1%，份额承压</td><td>拼多多（低价）、抖音电商（内容）、京东（即时零售）</td></tr>
+<tr><td>即时零售</td><td>减亏中，份额守住</td><td>美团（履约网络）、京东秒送；补贴退潮速度决定利润</td></tr>
+<tr><td>国际电商</td><td>收入-8%，减亏</td><td>Temu、Shein；欧盟海关/小额豁免政策</td></tr>
+</table></div>
+
+</section><section class="rs"><h2 id="sec-8">7. 估值：腰斩之后买的是什么</h2>
+<ul>
+<li>12-18收81.45港元，市值约1.62万亿港元，PE约12.6倍（港交所口径）、股息率1.26%；52周79.50–174.20港元，现价距高点-53%、贴近低点。</li>
+<li>现金及流动投资4879亿元约合市值三成（粗算，未扣债务）——下行有资产垫，上行靠云利润率与FCF转正的兑现节奏。</li>
+<li>分部粗算（本页假设）：电商EBITA年化约1550亿、云EBITA年化约350亿且+121%增长、AI应用年化亏损约420亿。若云利润率走向20%且收入保持40%+增速，云分部单独可支撑当前市值大半；若capex持续吞噬FCF，市场会继续按「投入无底洞」折价。</li>
+<li>价格带（本页判断）：70港元以下资产垫厚、赔率优；70–100港元合理区，靠验证点推进；100–130港元需FCF转正确认；130港元以上需云利润率20%兑现才配。</li>
+</ul>
+
+</section><details class="fold" id="sec-9"><summary>8. 风险清单</summary>
+<ul>
+<li>芯片供给：美国出口管制下先进GPU获取受限，平头哥真武V900量产与性能未经第三方验证，自供替代进度是云增速的硬约束。</li>
+<li>投入回报：capex年化超2000亿量级，若AI需求增速放缓，折旧将反噬利润率（云利润率14.5%含紧缺定价，供给释放后承压）。</li>
+<li>电商基本盘：CMR同口径仅+1%，消费疲软+份额竞争下现金牛可能继续缩水，输血能力下降。</li>
+<li>应用端亏损：AI实验室与应用单季亏105亿且扩大，千问App与豆包/元宝的C端竞争无盈利路径披露。</li>
+<li>政策与地缘：平台监管、数据安全、VIE与中概股审计、欧盟海关改革对速卖通的持续影响。</li>
+</ul>
+
+</details><section class="rs"><h2 id="sec-10">9. 验证与证伪</h2>
+<ul>
+<li>验证：云外部收入增速连续两季守40%以上且利润率向18–20%爬；FCF单季转正或capex环比见顶；CMR同口径增速回升至5%以上；AI应用亏损环比收窄。</li>
+<li>证伪：云增速跌破20%或利润率跌回10%以下；FCF流出继续扩大且再融资稀释；电商EBITA同比转负；真武V900量产推迟两个季度以上。</li>
+</ul>
+
+</section><details class="fold" id="sec-11"><summary>数据缺口</summary>
+<ul>
+<li>淘宝/天猫GMV与份额未披露；云客户数、续约率、单客户收入未披露；AI产品收入179.18亿的构成（API/算力租赁/软件）未拆分；真武芯片性能为公司口径无第三方基准；2030年1000亿美元云收入为管理层目标非指引；配售募资细节为媒体转述，未核公告原文；分部估值为本页粗算假设。</li>
+</ul>
+</details><p class="back"><a href="/research/">← 全部研究</a></p></article>
+</div></main>
+<footer><div class="wrap">
+<p class="footlinks"><a href="/">首页</a><a href="/hotspots/">全球热点</a><a href="/research/">深度调研</a><a href="/github/">GitHub宝藏</a><a href="/hotspots/event-trading/">事件模型</a><a href="/about/">关于</a><a href="/chat/">AI 聊天</a></p>
+<p>© 2026 零擎智能 ZeroEngineAI</p>
+<p>本站内容仅供参考，不构成投资建议。优惠信息以商家官方页面为准，条款可能随时变更。</p>
+</div></footer>
+</body>
+</html>
