@@ -68,7 +68,10 @@ hr{border:none;border-top:1px solid var(--line);margin:24px 0}
 .feed h2{margin-left:-18px;margin-right:-18px;border-radius:0}
 .feed h2:first-child{margin-top:0;border-radius:12px 12px 0 0}
 .feed ul{list-style:none;margin:0;padding:0}
-.feed li{padding:9px 2px;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.6}
+.feed li{padding:13px 4px 13px 16px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.75;position:relative;color:#2b3038}
+.feed li::before{content:'';position:absolute;left:2px;top:22px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.feed li strong{color:var(--ink);font-size:15.5px}
+.feed li a{font-size:12.5px;white-space:nowrap}
 .feed li:last-child{border-bottom:none}
 .feed .d{color:var(--muted);font-size:12.5px;margin-right:8px;white-space:nowrap}
 /* 榜单卡片 */
@@ -160,49 +163,61 @@ footer p{margin:4px 0}
 <main><div class="wrap">
 
 <style>
-article.research{max-width:860px;margin:0 auto;font-size:15.5px;line-height:1.75}
-article.research h1{font-size:23px;line-height:1.35;margin:6px 0 6px}
-article.research .meta{margin-bottom:12px}
-.verdict{background:linear-gradient(135deg,#0d1526,#1b2b4d);color:#eef2f8;border-radius:14px;padding:18px 18px 14px;margin:14px 0}
-.verdict .vlabel{color:#f5b301;font-size:12.5px;font-weight:700;letter-spacing:.12em;margin-bottom:8px}
-.verdict p{margin:0;font-size:16px;line-height:1.7}
-.verdict strong{color:#fff}
-.verdict .vf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.verdict .vf div{background:rgba(255,255,255,.07);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.6}
-.verdict .vf b{display:block;font-size:12.5px;margin-bottom:4px}
-.verdict .vf .ok b{color:#2fd08c}.verdict .vf .no b{color:#ff8a7a}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
-.kpi{background:#fff;border:1px solid #e3e6ea;border-top:3px solid #b91c1c;border-radius:10px;padding:12px 10px;text-align:center}
-.kpi .n{font-size:21px;font-weight:800;color:#b91c1c;font-variant-numeric:tabular-nums;line-height:1.2}
-.kpi .l{font-size:12px;color:#6b7280;margin-top:3px;line-height:1.45}
-.toc{position:sticky;top:52px;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;background:#f2f4f7;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+/* 苹果式排版：大留白、短段、清晰层级、手机优先（2026-12-24 Yun 定） */
+article.research{max-width:720px;margin:0 auto;font-size:16.5px;line-height:1.85;color:#1d1d1f;letter-spacing:.01em}
+article.research h1{font-size:30px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:10px 0 10px}
+article.research .meta{color:#86868b;font-size:14px;margin:0 0 28px;line-height:1.6}
+article.research .back{margin:0 0 18px;font-size:14px}
+.verdict{background:#f5f5f7;border-radius:18px;padding:28px 28px 22px;margin:0 0 28px}
+.verdict .vlabel{color:#b91c1c;font-size:13px;font-weight:700;letter-spacing:.14em;margin-bottom:12px}
+.verdict .vhead{font-size:21px;line-height:1.5;font-weight:700;margin:0 0 14px}
+.verdict ul{margin:0;padding:0;list-style:none}
+.verdict ul li{position:relative;padding:7px 0 7px 20px;font-size:16px;line-height:1.75;color:#333336;border-top:1px solid #e3e3e6}
+.verdict ul li::before{content:'';position:absolute;left:2px;top:18px;width:6px;height:6px;border-radius:50%;background:#b91c1c}
+.verdict strong{color:#1d1d1f}
+.verdict .vf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.verdict .vf div{background:#fff;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.7;color:#333336}
+.verdict .vf b{display:block;font-size:13px;margin-bottom:6px}
+.verdict .vf .ok b{color:#188038}.verdict .vf .no b{color:#d93025}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 8px}
+.kpi{background:#f5f5f7;border-radius:14px;padding:18px 10px 14px;text-align:center}
+.kpi .n{font-size:23px;font-weight:700;color:#1d1d1f;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi .l{font-size:12.5px;color:#86868b;margin-top:6px;line-height:1.5}
+.toc{position:sticky;top:52px;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:14px 2px;background:#f2f4f7;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .toc::-webkit-scrollbar{display:none}
-.toc a{flex:0 0 auto;font-size:13px;font-weight:600;color:#1a1d21;background:#fff;border:1px solid #e3e6ea;border-radius:999px;padding:6px 13px}
+.toc a{flex:0 0 auto;font-size:13.5px;font-weight:600;color:#1d1d1f;background:#fff;border:1px solid #e3e3e6;border-radius:999px;padding:7px 14px}
 .toc a:hover{border-color:#b91c1c;color:#b91c1c;text-decoration:none}
-section.rs{background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:6px 18px 16px;margin:14px 0;scroll-margin-top:110px}
-section.rs h2{margin:14px -18px 12px;border-radius:0;font-size:16.5px;line-height:1.45}
-section.rs p{margin:10px 0}
-section.rs li{margin:7px 0}
-section.rs ul,section.rs ol{padding-left:20px}
-.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px -6px;padding:0 6px}
-.tblwrap table.data{min-width:560px;margin:0}
-article.research table.data{font-size:13.5px}
-article.research .chart{margin:14px 0;padding:12px 10px 6px}
-details.fold{background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:14px 18px;margin:14px 0;scroll-margin-top:110px}
-details.fold summary{font-weight:700;font-size:15.5px;cursor:pointer;color:#0d1526;list-style:none}
+section.rs{background:#fff;border-radius:18px;padding:30px 30px 22px;margin:0 0 20px;scroll-margin-top:110px}
+section.rs h2{background:none;color:#1d1d1f;padding:0;margin:0 0 16px;font-size:22px;line-height:1.4;font-weight:700;display:block}
+section.rs h3{font-size:17px;margin:22px 0 8px}
+section.rs p{margin:0 0 16px}
+section.rs ul,section.rs ol{margin:0 0 16px;padding-left:22px}
+section.rs li{margin:0 0 12px;line-height:1.8}
+section.rs li::marker{color:#b91c1c}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px -4px;padding:0 4px}
+.tblwrap table.data{min-width:520px;margin:0}
+article.research table.data{font-size:14.5px;line-height:1.6;border-collapse:collapse;width:100%}
+article.research table.data th{background:#f5f5f7;color:#6e6e73;font-weight:600;text-align:left;padding:10px 12px;border:none;white-space:nowrap}
+article.research table.data td{padding:11px 12px;border-bottom:1px solid #e8e8ec;vertical-align:top;font-variant-numeric:tabular-nums}
+article.research .chart{margin:20px 0;padding:16px 12px 8px;background:#f5f5f7;border:none;border-radius:14px}
+details.fold{background:#fff;border-radius:18px;padding:24px 30px;margin:0 0 20px;scroll-margin-top:110px}
+details.fold summary{font-weight:700;font-size:18px;cursor:pointer;color:#1d1d1f;list-style:none}
 details.fold summary::-webkit-details-marker{display:none}
 details.fold summary::after{content:"展开 ▾";float:right;color:#b91c1c;font-size:13px;font-weight:600}
 details.fold[open] summary::after{content:"收起 ▴"}
-details.fold li{margin:7px 0}
-article.research .src{font-size:12.5px;line-height:1.6}
+details.fold li{margin:0 0 12px}
+article.research .src{font-size:13px;line-height:1.7;color:#86868b}
 @media (max-width:760px){
- article.research{font-size:15px}
- article.research h1{font-size:20px}
- .verdict{padding:16px 15px 12px}.verdict p{font-size:15px}
+ article.research{font-size:16px}
+ article.research h1{font-size:25px}
+ .verdict{padding:22px 20px 16px;border-radius:16px}
+ .verdict .vhead{font-size:19px}
+ .verdict ul li{font-size:15.5px}
  .verdict .vf{grid-template-columns:1fr}
  .kpis{grid-template-columns:repeat(2,1fr)}
- section.rs{padding:4px 14px 14px;border-radius:12px}
- section.rs h2{margin:12px -14px 10px;font-size:15.5px}
+ section.rs{padding:24px 20px 16px;border-radius:16px}
+ section.rs h2{font-size:20px}
+ details.fold{padding:20px}
  .toc{top:96px}
 }
 </style>
@@ -221,7 +236,7 @@ table.data th{color:#5f6368;font-weight:600;white-space:nowrap}
 <p class="back"><a href="/research/">← 深度调研</a></p>
 <h1>甲骨文深度调研：6380亿美元订单在手，现金流要等到2028下半年</h1>
 <p class="meta">深度调研 Project 10 · NYSE: ORCL · 数据截至 2026-12-23（股价为 12-22 收盘）</p>
-<div class="verdict"><div class="vlabel">核心判断</div><p><strong>甲骨文的营收拐点已经确认，现金流拐点还没有。FY27Q2（截至2026-11-30）总营收220.89亿美元同比+38%，云基础设施（IaaS）100.37亿同比+146%、占总营收45%，剩余履约义务（RPO）6380亿美元；但RPO环比减少260亿（上季6640亿），单季资本开支308.25亿、自由现金流流出244.18亿，公司指引FY27下半年FCF仍约流出50亿、FY28下半年才转正。12-22收118.06美元，较52周高250.25美元回撤约53%、市值约3710亿美元：市场买的不是需求真假，而是6380亿RPO转收入的速度、900–950亿年capex的回收率和融资成本。验证看Q3营收增速落在指引36–40%且RPO恢复环比增长，证伪看RPO再环比下滑或capex上调而营收不跟。</strong></p><div class="vf"><div class="ok"><b>✓ 验证</b>节奏：Q3指引总营收同比+36–40%（美元口径）、云收入+75–81%、Non-GAAP EPS 2.03–2.11美元；FY27全年营收超900亿、Non-GAAP EPS超8.10美元。Q3财报（预计2027-03）是第一个硬验证点：营收增速、RPO环比方向、FCF流出收窄幅度三项一起看。</div><div class="no"><b>✕ 证伪</b>Q3营收低于指引下限或RPO再环比下滑；capex指引上调而营收指引不跟；FCF转正时点推迟至FY29或再启动大额增发；大客户合同取消或预付款退款扩大至200亿以上。</div></div></div><div class="kpis"><div class="kpi"><div class="n">+146%</div><div class="l">云基础设施收入<br>FY27Q2同比</div></div><div class="kpi"><div class="n">$6380亿</div><div class="l">RPO订单池<br>环比-260亿</div></div><div class="kpi"><div class="n">-$244亿</div><div class="l">单季自由现金流<br>capex 308亿美元</div></div><div class="kpi"><div class="n">118.06美元</div><div class="l">12-22收盘<br>距52周高约-53%</div></div></div>
+<div class="verdict"><div class="vlabel">核心判断</div><p class="vhead">甲骨文的营收拐点已经确认，现金流拐点还没有。</p><ul><li><strong>FY27Q2（截至2026-11-30）总营收220.89亿美元同比+38%</strong>，云基础设施（IaaS）100.37亿同比+146%、占总营收45%，剩余履约义务（RPO）6380亿美元；但RPO环比减少260亿（上季6640亿），单季资本开支308.25亿、自由现金流流出244.18亿，公司指引FY27下半年FCF仍约流出50亿、FY28下半年才转正。</li><li><strong>12-22收118.06美元</strong>，较52周高250.25美元回撤约53%、市值约3710亿美元：市场买的不是需求真假，而是6380亿RPO转收入的速度、900–950亿年capex的回收率和融资成本。</li><li><strong>验证看Q3营收增速落在指引36–40%且RPO恢复环比增长</strong>，证伪看RPO再环比下滑或capex上调而营收不跟。</li></ul><div class="vf"><div class="ok"><b>✓ 验证</b>节奏：Q3指引总营收同比+36–40%（美元口径）、云收入+75–81%、Non-GAAP EPS 2.03–2.11美元；FY27全年营收超900亿、Non-GAAP EPS超8.10美元。Q3财报（预计2027-03）是第一个硬验证点：营收增速、RPO环比方向、FCF流出收窄幅度三项一起看。</div><div class="no"><b>✕ 证伪</b>Q3营收低于指引下限或RPO再环比下滑；capex指引上调而营收指引不跟；FCF转正时点推迟至FY29或再启动大额增发；大客户合同取消或预付款退款扩大至200亿以上。</div></div></div><div class="kpis"><div class="kpi"><div class="n">+146%</div><div class="l">云基础设施收入<br>FY27Q2同比</div></div><div class="kpi"><div class="n">$6380亿</div><div class="l">RPO订单池<br>环比-260亿</div></div><div class="kpi"><div class="n">-$244亿</div><div class="l">单季自由现金流<br>capex 308亿美元</div></div><div class="kpi"><div class="n">118.06美元</div><div class="l">12-22收盘<br>距52周高约-53%</div></div></div>
 <p class="src">来源：Oracle FY27Q2业绩公告SEC 8-K Exhibit 99.1（2026-12-14，含利润表/资产负债表/现金流表原文）；FY27Q2 Form 10-Q（2026-12-15提交，RPO确认节奏、预付款退款与租赁承诺）；2026年股东委托书（Ellison持股38.2%，2026-09-21口径）；Synergy Research云基础设施份额（2026Q2/Q3转述，口径标注）；股价118.06美元为2026-12-22收盘（行情源转述，52周92.27–250.25美元）。估值判断为本页自算，假设明示。只用公开信息，不构成投资建议。</p>
 
 <nav class="toc"><a href="#sec-1">总览</a><a href="#sec-2">财务拆解</a><a href="#sec-3">RPO转收入</a><a href="#sec-4">Capex回收</a><a href="#sec-5">FCF拐点</a><a href="#sec-6">客户与产品</a><a href="#sec-7">竞争格局</a><a href="#sec-8">承诺逐项</a><a href="#sec-9">治理</a><a href="#sec-10">估值</a><a href="#sec-11">风险清单</a><a href="#sec-12">验证与证伪</a><a href="#sec-13">数据缺口</a></nav><section class="rs"><h2 id="sec-1">总览</h2>
@@ -238,24 +253,24 @@ table.data th{color:#5f6368;font-weight:600;white-space:nowrap}
 </section><section class="rs"><h2 id="sec-2">1. 财务拆解：增长是真的，利润成色分三层</h2>
 <ul>
 <li>增量归属：总营收同比多增60.31亿，IaaS同比多增约59.6亿，占增量约99%（本页自算）——这不是全面复苏，是单引擎爆发，SaaS与传统业务合计基本原地踏步。</li>
-<li>GAAP净利49.58亿同比-19%，不是经营恶化：上年同期含出售Ampere股权的27亿美元税前一次性收益；剔除后Non-GAAP EPS 2.04美元同比+33%（公司口径）。GAAP EPS 1.58美元与Non-GAAP 2.04美元的差额主要是股权激励与无形资产摊销，是股东真实成本，不能全当非现金忽略。</li>
+<li><strong>GAAP净利49.58亿同比-19%</strong>，不是经营恶化：上年同期含出售Ampere股权的27亿美元税前一次性收益；剔除后Non-GAAP EPS 2.04美元同比+33%（公司口径）。GAAP EPS 1.58美元与Non-GAAP 2.04美元的差额主要是股权激励与无形资产摊销，是股东真实成本，不能全当非现金忽略。</li>
 <li>成本端：云与软件成本77.83亿同比+95%，占营收35%（去年25%）——IaaS毛利率显著低于传统软件，收入结构切换必然稀释集团毛利率；GAAP营业利润率仍从29%升至34%，靠销售费用-15%、研发-1%的费用纪律对冲。费用能压的空间有限，毛利率下行是结构性的。</li>
-<li>利息支出15.31亿同比+45%，占营收7%：债务扩张的成本已进利润表，且会随借款余额上升继续放大。</li>
+<li><strong>利息支出15.31亿同比+45%</strong>，占营收7%：债务扩张的成本已进利润表，且会随借款余额上升继续放大。</li>
 <li>上半年口径：营收414.34亿，经营现金流295.10亿（含客户预付款带来的递延收入及其他负债增加118.67亿），capex 593.24亿，FCF流出298.14亿。经营现金流被预付款显著美化，剔除后造血能力远弱于报表数字。</li>
 </ul>
 
 </section><section class="rs"><h2 id="sec-3">2. RPO转收入：6380亿不是明年营收</h2>
 <ul>
-<li>确认节奏（10-Q原文口径）：6380亿RPO中约15%预计未来12个月确认收入（约957亿，本页自算），39%在13–36个月（约2488亿），33%在37–60个月（约2105亿），其余约13%在60个月后。也就是说，八成以上订单收入在一年以后，RPO是多年期合同池，不是近端营收保证。</li>
+<li><strong>确认节奏（10-Q原文口径）</strong>：6380亿RPO中约15%预计未来12个月确认收入（约957亿，本页自算），39%在13–36个月（约2488亿），33%在37–60个月（约2105亿），其余约13%在60个月后。也就是说，八成以上订单收入在一年以后，RPO是多年期合同池，不是近端营收保证。</li>
 <li>环比变化：RPO从上季6640亿降至6380亿（-260亿），尽管本季新签420亿IaaS合同。10-Q披露：2026年11月美国出台限制向指定地点总部客户提供先进计算服务的规则，甲骨文因此调减了部分已取消或预计不再提供服务的合同RPO，并将约133亿美元客户预付款列为可退还（流动约65亿+非流动约68亿，第三方对10-Q的拆分）。被移除合同的金额与客户未披露——这是本季最大的信息缺口。</li>
-<li>转收入的真实约束是交付：得州Abilene吉瓦级AI数据中心提前完工、产能提前交付是本季IaaS超预期的直接原因。RPO转收入速度取决于数据中心通电、GPU到货与客户验收，不是签约速度；任何一环延迟，收入确认就顺延而capex已经花出。</li>
+<li><strong>转收入的真实约束是交付</strong>：得州Abilene吉瓦级AI数据中心提前完工、产能提前交付是本季IaaS超预期的直接原因。RPO转收入速度取决于数据中心通电、GPU到货与客户验收，不是签约速度；任何一环延迟，收入确认就顺延而capex已经花出。</li>
 <li>客户结构：本季420亿新单来自Google、Meta及其他客户（公司披露，未拆分单客金额）；历史大单客户集中度高，单一客户的资本开支节奏与合同条款（预付款比例、硬件自供、取消条款）直接决定RPO质量，公开披露不足以逐客核实。</li>
 </ul>
 
 </section><section class="rs"><h2 id="sec-4">3. Capex回收：900亿投入靠什么赚回</h2>
 <ul>
 <li>投入强度：FY27 capex指引900–950亿美元，净现金支出约700亿（扣除客户预付款与供应商融资后口径）；上半年已花593.24亿，单季308.25亿为当季营收的1.4倍。公司称FY27–FY30投资周期已全额融资（不含存量债务再融资），本季完成200亿美元股债并发（8620万股增发募约100亿+100亿高级票据），加上Q1的ATM增发1.41亿股——股东已被显著摊薄。</li>
-<li>回收机制（公司口径）：通过400亿客户预付款、450亿客户自供硬件、250亿供应商融资，递延约1100亿美元前期现金支出，资本需求较原计划降约50%；已签约的预付款与供应商融资合计超1100亿。注意：预付款是负债不是收入，自供硬件意味着这部分资产不在甲骨文账上、对应收入口径也不同，供应商融资是变相债务——三者都是把现金支出推后或转移，不是把成本消灭。</li>
+<li><strong>回收机制（公司口径）</strong>：通过400亿客户预付款、450亿客户自供硬件、250亿供应商融资，递延约1100亿美元前期现金支出，资本需求较原计划降约50%；已签约的预付款与供应商融资合计超1100亿。注意：预付款是负债不是收入，自供硬件意味着这部分资产不在甲骨文账上、对应收入口径也不同，供应商融资是变相债务——三者都是把现金支出推后或转移，不是把成本消灭。</li>
 <li>折旧反噬：上半年折旧73.25亿同比翻倍以上（去年同期30.55亿）；固定资产净值从2026-05-31的999.57亿升至1527.87亿。GPU服务器折旧年限短，若AI算力价格下行或利用率不及预期，折旧将先于收入确认压利润率。</li>
 <li>租赁承诺：经营租赁使用权资产416.68亿、非流动租赁负债377.95亿，且10-Q披露新增大额数据中心租赁承诺（第三方转述约2630亿美元未上表承诺，未核原文逐项，标未核实）。表外承诺是真实的未来现金支出，估值时不能只看借款余额。</li>
 </ul>
@@ -263,7 +278,7 @@ table.data th{color:#5f6368;font-weight:600;white-space:nowrap}
 </section><section class="rs"><h2 id="sec-5">4. FCF拐点：管理层给了时间表，市场要验证</h2>
 <ul>
 <li>公司指引：FY27下半年FCF约流出50亿美元，FY28下半年转正，FY29 FCF目标超300亿美元；FY30总营收目标2250亿美元以上（FY26–FY30复合增速35%以上）。以上均为前瞻性陈述，非已实现。</li>
-<li>拐点成立的三个前提：capex在FY27见顶后回落、RPO按15%/39%的节奏顺利转收入且回款跟上、客户预付款与供应商融资按约到账。任何一项滑期，FCF转正就顺延，而利息与租赁付款不顺延。</li>
+<li><strong>拐点成立的三个前提</strong>：capex在FY27见顶后回落、RPO按15%/39%的节奏顺利转收入且回款跟上、客户预付款与供应商融资按约到账。任何一项滑期，FCF转正就顺延，而利息与租赁付款不顺延。</li>
 <li>验证节奏：Q3指引总营收同比+36–40%（美元口径）、云收入+75–81%、Non-GAAP EPS 2.03–2.11美元；FY27全年营收超900亿、Non-GAAP EPS超8.10美元。Q3财报（预计2027-03）是第一个硬验证点：营收增速、RPO环比方向、FCF流出收窄幅度三项一起看。</li>
 </ul>
 
@@ -288,7 +303,7 @@ table.data th{color:#5f6368;font-weight:600;white-space:nowrap}
 <ul>
 <li>资本开支：FY27指引900–950亿美元，净现金支出约700亿（公司指引，2026-12-14重申）。</li>
 <li>客户预付款：已签约400亿美元（公司口径）；其中约133亿因美国新规列为可退还（10-Q拆分转述），退款时点未披露。</li>
-<li>客户自供硬件：450亿美元（公司口径），资产与风险归属按合同，未逐项披露。</li>
+<li><strong>客户自供硬件</strong>：450亿美元（公司口径），资产与风险归属按合同，未逐项披露。</li>
 <li>供应商融资：250亿美元（公司口径）；另有最高157亿美元供应商信贷协议，截至2026-11-30未提款（10-Q转述）。</li>
 <li>债务：借款合计约1348.5亿美元（2026-11-30报表自算），本季新发100亿高级票据；利息支出单季15.31亿。</li>
 <li>租赁：非流动经营租赁负债377.95亿已上表；未上表数据中心租赁承诺金额标未核实（见数据缺口）。</li>
@@ -298,26 +313,26 @@ table.data th{color:#5f6368;font-weight:600;white-space:nowrap}
 
 </section><section class="rs"><h2 id="sec-9">8. 治理：创始人38.2%，双CEO</h2>
 <ul>
-<li>Lawrence Ellison为执行主席兼CTO，2026年委托书口径持股38.2%（含60日内可行权期权，2026-09-21），其中4.13亿股质押为个人债务担保（委托书披露，治理委员会按季审查、非保证金账户）；一股一票，无双重股权，但38.2%足以决定多数表决结果。</li>
-<li>2025-09起Clay Magouyrk与Mike Sicilia任联席CEO，Safra Catz转执行副主席；Magouyrk管云基础设施、Sicilia管应用与行业软件。资本开支量级决策本质是创始人主导的单边下注，外部股东约束有限。</li>
+<li><strong>Lawrence Ellison为执行主席兼CTO</strong>，2026年委托书口径持股38.2%（含60日内可行权期权，2026-09-21），其中4.13亿股质押为个人债务担保（委托书披露，治理委员会按季审查、非保证金账户）；一股一票，无双重股权，但38.2%足以决定多数表决结果。</li>
+<li><strong>2025-09起Clay Magouyrk与Mike Sicilia任联席CEO</strong>，Safra Catz转执行副主席；Magouyrk管云基础设施、Sicilia管应用与行业软件。资本开支量级决策本质是创始人主导的单边下注，外部股东约束有限。</li>
 <li>薪酬：联席CEO薪酬包规模引发股东关注（委托书转述），与股价回撤叠加是治理折价的一部分。</li>
 </ul>
 
 </section><section class="rs"><h2 id="sec-10">9. 估值：腰斩之后买的是什么</h2>
 <ul>
-<li>12-22收118.06美元，52周92.27–250.25美元，距高点约-53%；股数约31.39亿股（2026-12-10口径转述），市值约3710亿美元（本页自算）；TTM PE约20倍（行情源转述，口径不一）。</li>
+<li><strong>12-22收118.06美元</strong>，52周92.27–250.25美元，距高点约-53%；股数约31.39亿股（2026-12-10口径转述），市值约3710亿美元（本页自算）；TTM PE约20倍（行情源转述，口径不一）。</li>
 <li>用指引算：FY27营收超900亿、Non-GAAP EPS超8.10美元，现价对应FY27 Non-GAAP PE约14.6倍（本页自算）——便宜的前提是指引兑现且FY28–30的2250亿营收目标可信；用FCF算则完全相反：FY27 FCF仍为负，估值锚在FY29的300亿+FCF目标上，折现对滑期极其敏感。</li>
-<li>资产负债表垫：现金及有价证券约347亿对借款约1348亿，净债务约1000亿，未计租赁负债与表外承诺——下行保护不来自资产，来自RPO转收入的兑现节奏。</li>
-<li>价格带（本页判断）：100美元以下为融资与交付双重悲观定价，赔率优但需承受再融资消息冲击；100–140美元为当前合理区，靠Q3验证点推进；140–190美元需RPO恢复环比增长且FCF流出按指引收窄；190美元以上需FY28 FCF转正提前确认才配。</li>
+<li><strong>资产负债表垫</strong>：现金及有价证券约347亿对借款约1348亿，净债务约1000亿，未计租赁负债与表外承诺——下行保护不来自资产，来自RPO转收入的兑现节奏。</li>
+<li><strong>价格带（本页判断）</strong>：100美元以下为融资与交付双重悲观定价，赔率优但需承受再融资消息冲击；100–140美元为当前合理区，靠Q3验证点推进；140–190美元需RPO恢复环比增长且FCF流出按指引收窄；190美元以上需FY28 FCF转正提前确认才配。</li>
 </ul>
 
 </section><details class="fold" id="sec-11"><summary>10. 风险清单</summary>
 <ul>
 <li>RPO质量：环比-260亿且移除金额未披露，美国先进计算服务新规的影响范围、退款133亿的支付节奏、是否还有后续合同被移除，是近端最大不确定性。</li>
 <li>交付与供给：数据中心通电、GPU供应、施工进度任何延迟都推迟收入确认；capex已前置，收入后置，错配期靠融资桥接。</li>
-<li>客户集中与对手方：超大客户合同金额占比高，客户自身资本开支转向或自建算力将直接冲击RPO转化；预付款可退条款说明合同并非无条件锁定。</li>
+<li><strong>客户集中与对手方</strong>：超大客户合同金额占比高，客户自身资本开支转向或自建算力将直接冲击RPO转化；预付款可退条款说明合同并非无条件锁定。</li>
 <li>融资成本：净债务约1000亿+租赁承诺，利率与信用利差上行将放大利息支出；继续增发摊薄每股价值。</li>
-<li>表外租赁与可退预付款（显眼风险）：约2630亿美元未上表数据中心租赁承诺（第三方转述，未核10-Q原文逐项，标未核实）是真实未来现金支出，规模远超账面净债务；约133亿美元客户预付款因美国新规列为可退还（流动约65亿+非流动约68亿，退款时点未披露），若集中退款将直接冲击FCF拐点。</li>
+<li><strong>表外租赁与可退预付款（显眼风险）</strong>：约2630亿美元未上表数据中心租赁承诺（第三方转述，未核10-Q原文逐项，标未核实）是真实未来现金支出，规模远超账面净债务；约133亿美元客户预付款因美国新规列为可退还（流动约65亿+非流动约68亿，退款时点未披露），若集中退款将直接冲击FCF拐点。</li>
 <li>算力价格：供给释放后GPU租赁价格下行，多年期锁定价合同到期续约价、以及新签合同毛利率都承压；折旧年限与残值假设若过于乐观，利润率将被动下修。</li>
 <li>传统业务：软件支持收入已同比-2%，存量迁移速度若快于云收入确认，集团增速会出现空窗期。</li>
 </ul>
@@ -330,7 +345,7 @@ table.data th{color:#5f6368;font-weight:600;white-space:nowrap}
 
 </section><details class="fold" id="sec-13"><summary>数据缺口</summary>
 <ul>
-<li>被移除RPO的金额、客户与合同条款未披露；133亿可退预付款的退款时点未披露；单客合同金额与取消条款未拆分；OCI单价、利用率与分部毛利率未披露；未上表数据中心租赁承诺总额未核10-Q原文逐项（第三方转述约2630亿，标未核实）；Synergy份额为转述口径；股价与PE为行情源转述；FY28–30营收与FCF为管理层目标非指引；价格带为本页判断。</li>
+<li><strong>被移除RPO的金额、客户与合同条款未披露</strong>；133亿可退预付款的退款时点未披露；单客合同金额与取消条款未拆分；OCI单价、利用率与分部毛利率未披露；未上表数据中心租赁承诺总额未核10-Q原文逐项（第三方转述约2630亿，标未核实）；Synergy份额为转述口径；股价与PE为行情源转述；FY28–30营收与FCF为管理层目标非指引；价格带为本页判断。</li>
 </ul>
 </details><p class="back"><a href="/research/">← 全部研究</a></p></article>
 </div></main>

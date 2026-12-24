@@ -68,7 +68,10 @@ hr{border:none;border-top:1px solid var(--line);margin:24px 0}
 .feed h2{margin-left:-18px;margin-right:-18px;border-radius:0}
 .feed h2:first-child{margin-top:0;border-radius:12px 12px 0 0}
 .feed ul{list-style:none;margin:0;padding:0}
-.feed li{padding:9px 2px;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.6}
+.feed li{padding:13px 4px 13px 16px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.75;position:relative;color:#2b3038}
+.feed li::before{content:'';position:absolute;left:2px;top:22px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.feed li strong{color:var(--ink);font-size:15.5px}
+.feed li a{font-size:12.5px;white-space:nowrap}
 .feed li:last-child{border-bottom:none}
 .feed .d{color:var(--muted);font-size:12.5px;margin-right:8px;white-space:nowrap}
 /* 榜单卡片 */
@@ -160,49 +163,61 @@ footer p{margin:4px 0}
 <main><div class="wrap">
 
 <style>
-article.research{max-width:860px;margin:0 auto;font-size:15.5px;line-height:1.75}
-article.research h1{font-size:23px;line-height:1.35;margin:6px 0 6px}
-article.research .meta{margin-bottom:12px}
-.verdict{background:linear-gradient(135deg,#0d1526,#1b2b4d);color:#eef2f8;border-radius:14px;padding:18px 18px 14px;margin:14px 0}
-.verdict .vlabel{color:#f5b301;font-size:12.5px;font-weight:700;letter-spacing:.12em;margin-bottom:8px}
-.verdict p{margin:0;font-size:16px;line-height:1.7}
-.verdict strong{color:#fff}
-.verdict .vf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.verdict .vf div{background:rgba(255,255,255,.07);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.6}
-.verdict .vf b{display:block;font-size:12.5px;margin-bottom:4px}
-.verdict .vf .ok b{color:#2fd08c}.verdict .vf .no b{color:#ff8a7a}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
-.kpi{background:#fff;border:1px solid #e3e6ea;border-top:3px solid #b91c1c;border-radius:10px;padding:12px 10px;text-align:center}
-.kpi .n{font-size:21px;font-weight:800;color:#b91c1c;font-variant-numeric:tabular-nums;line-height:1.2}
-.kpi .l{font-size:12px;color:#6b7280;margin-top:3px;line-height:1.45}
-.toc{position:sticky;top:52px;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;background:#f2f4f7;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+/* 苹果式排版：大留白、短段、清晰层级、手机优先（2026-12-24 Yun 定） */
+article.research{max-width:720px;margin:0 auto;font-size:16.5px;line-height:1.85;color:#1d1d1f;letter-spacing:.01em}
+article.research h1{font-size:30px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:10px 0 10px}
+article.research .meta{color:#86868b;font-size:14px;margin:0 0 28px;line-height:1.6}
+article.research .back{margin:0 0 18px;font-size:14px}
+.verdict{background:#f5f5f7;border-radius:18px;padding:28px 28px 22px;margin:0 0 28px}
+.verdict .vlabel{color:#b91c1c;font-size:13px;font-weight:700;letter-spacing:.14em;margin-bottom:12px}
+.verdict .vhead{font-size:21px;line-height:1.5;font-weight:700;margin:0 0 14px}
+.verdict ul{margin:0;padding:0;list-style:none}
+.verdict ul li{position:relative;padding:7px 0 7px 20px;font-size:16px;line-height:1.75;color:#333336;border-top:1px solid #e3e3e6}
+.verdict ul li::before{content:'';position:absolute;left:2px;top:18px;width:6px;height:6px;border-radius:50%;background:#b91c1c}
+.verdict strong{color:#1d1d1f}
+.verdict .vf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.verdict .vf div{background:#fff;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.7;color:#333336}
+.verdict .vf b{display:block;font-size:13px;margin-bottom:6px}
+.verdict .vf .ok b{color:#188038}.verdict .vf .no b{color:#d93025}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 8px}
+.kpi{background:#f5f5f7;border-radius:14px;padding:18px 10px 14px;text-align:center}
+.kpi .n{font-size:23px;font-weight:700;color:#1d1d1f;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi .l{font-size:12.5px;color:#86868b;margin-top:6px;line-height:1.5}
+.toc{position:sticky;top:52px;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:14px 2px;background:#f2f4f7;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .toc::-webkit-scrollbar{display:none}
-.toc a{flex:0 0 auto;font-size:13px;font-weight:600;color:#1a1d21;background:#fff;border:1px solid #e3e6ea;border-radius:999px;padding:6px 13px}
+.toc a{flex:0 0 auto;font-size:13.5px;font-weight:600;color:#1d1d1f;background:#fff;border:1px solid #e3e3e6;border-radius:999px;padding:7px 14px}
 .toc a:hover{border-color:#b91c1c;color:#b91c1c;text-decoration:none}
-section.rs{background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:6px 18px 16px;margin:14px 0;scroll-margin-top:110px}
-section.rs h2{margin:14px -18px 12px;border-radius:0;font-size:16.5px;line-height:1.45}
-section.rs p{margin:10px 0}
-section.rs li{margin:7px 0}
-section.rs ul,section.rs ol{padding-left:20px}
-.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px -6px;padding:0 6px}
-.tblwrap table.data{min-width:560px;margin:0}
-article.research table.data{font-size:13.5px}
-article.research .chart{margin:14px 0;padding:12px 10px 6px}
-details.fold{background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:14px 18px;margin:14px 0;scroll-margin-top:110px}
-details.fold summary{font-weight:700;font-size:15.5px;cursor:pointer;color:#0d1526;list-style:none}
+section.rs{background:#fff;border-radius:18px;padding:30px 30px 22px;margin:0 0 20px;scroll-margin-top:110px}
+section.rs h2{background:none;color:#1d1d1f;padding:0;margin:0 0 16px;font-size:22px;line-height:1.4;font-weight:700;display:block}
+section.rs h3{font-size:17px;margin:22px 0 8px}
+section.rs p{margin:0 0 16px}
+section.rs ul,section.rs ol{margin:0 0 16px;padding-left:22px}
+section.rs li{margin:0 0 12px;line-height:1.8}
+section.rs li::marker{color:#b91c1c}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px -4px;padding:0 4px}
+.tblwrap table.data{min-width:520px;margin:0}
+article.research table.data{font-size:14.5px;line-height:1.6;border-collapse:collapse;width:100%}
+article.research table.data th{background:#f5f5f7;color:#6e6e73;font-weight:600;text-align:left;padding:10px 12px;border:none;white-space:nowrap}
+article.research table.data td{padding:11px 12px;border-bottom:1px solid #e8e8ec;vertical-align:top;font-variant-numeric:tabular-nums}
+article.research .chart{margin:20px 0;padding:16px 12px 8px;background:#f5f5f7;border:none;border-radius:14px}
+details.fold{background:#fff;border-radius:18px;padding:24px 30px;margin:0 0 20px;scroll-margin-top:110px}
+details.fold summary{font-weight:700;font-size:18px;cursor:pointer;color:#1d1d1f;list-style:none}
 details.fold summary::-webkit-details-marker{display:none}
 details.fold summary::after{content:"展开 ▾";float:right;color:#b91c1c;font-size:13px;font-weight:600}
 details.fold[open] summary::after{content:"收起 ▴"}
-details.fold li{margin:7px 0}
-article.research .src{font-size:12.5px;line-height:1.6}
+details.fold li{margin:0 0 12px}
+article.research .src{font-size:13px;line-height:1.7;color:#86868b}
 @media (max-width:760px){
- article.research{font-size:15px}
- article.research h1{font-size:20px}
- .verdict{padding:16px 15px 12px}.verdict p{font-size:15px}
+ article.research{font-size:16px}
+ article.research h1{font-size:25px}
+ .verdict{padding:22px 20px 16px;border-radius:16px}
+ .verdict .vhead{font-size:19px}
+ .verdict ul li{font-size:15.5px}
  .verdict .vf{grid-template-columns:1fr}
  .kpis{grid-template-columns:repeat(2,1fr)}
- section.rs{padding:4px 14px 14px;border-radius:12px}
- section.rs h2{margin:12px -14px 10px;font-size:15.5px}
+ section.rs{padding:24px 20px 16px;border-radius:16px}
+ section.rs h2{font-size:20px}
+ details.fold{padding:20px}
  .toc{top:96px}
 }
 </style>
@@ -221,8 +236,8 @@ table.data th{color:#5f6368;font-weight:600;white-space:nowrap}
 <p class="back"><a href="/research/">← 深度调研</a></p>
 <h1>特斯拉深度调研：366美元买的是汽车公司，还是自动驾驶期权</h1>
 <p class="meta">深度调研 Project 8 · NASDAQ: TSLA · 数据截至 2026-12-21（股价为 12-18 收盘）</p>
-<nav class="toc"><a href="#sec-1">本周更新（2026-12-2</a><a href="#sec-2">总览</a><a href="#sec-3">财务拆解</a><a href="#sec-4">汽车</a><a href="#sec-5">储能</a><a href="#sec-6">FSD 与 Robotaxi</a><a href="#sec-7">Optimus 与 AI 投</a><a href="#sec-8">治理与事件</a><a href="#sec-9">竞争</a><a href="#sec-10">估值</a><a href="#sec-11">验证与证伪</a><a href="#sec-12">数据缺口</a></nav><section class="rs"><h2 id="sec-1">本周更新（2026-12-21）</h2><p>TSLA 12-18 收 393.33 美元（单日 +4.60%），较 12-15 的 366.18 美元 +7.4%，市值约 1.56 万亿美元（自算），对应 TTM PE 约 432 倍（按 12-15 的 402 倍随股价同比例折算）；仍在 320–420 美元「定价充分」带内，未跨带，距 450 美元「贵」带约 14%，且已基本贴平本页概率加权目标 397 美元（仅剩约 +0.9%）。催化：Seaport Global 12-18 上调目标价至 483 美元（原 475 美元），称 Robotaxi 2027 年底可贡献 20–40 亿美元经常性收入（机构预测，非公司指引）；加州 DMV 确认在审特斯拉无人驾驶测试许可申请（媒体转述）；欧盟成员国 12-15 投票支持 FSD（监督版）全欧盟批准。同周负面：12-15 一辆无乘员 Cybercab 在得州 Round Rock 撞上高速护栏（无人受伤，警方初步称避让动作，NHTSA 已与公司联系、未开正式调查），Round Rock/Pflugerville 服务一度暂停、车辆避开 45 英里/小时以上道路，奥斯汀与 Round Rock 服务区被割裂、跨区通行近乎中断（媒体转述）；12-18 洛杉矶法官初步裁定拒绝推翻加州 DMV 关于 Autopilot/FSD 营销误导消费者的认定（媒体转述，与 DMV 在审无人驾驶许可为同一监管线）；12-16 迈阿密海滩一辆 Cybercab 驶入行人步道被骑行者拦停。Q4 交付报告为 1 月初下个验证点（摩根士丹利 12-16 将 Q4 交付预测上调至约 48.5 万辆，机构口径）。</p>
-<div class="verdict"><div class="vlabel">核心判断</div><p><strong>12-15 收盘 366.18 美元、市值约 1.45 万亿美元，对应 TTM PE 约 402 倍、2027E PE 约 170 倍——汽车+储能的当期利润只值这个价的零头，九成市值是 Robotaxi/FSD 与 Optimus 的期权。基本面在修复（剔积分汽车毛利率回升至 18.1%、FSD 订阅 174 万 +67%、Robotaxi 扩至 8 城），但营收零增长、营业利润同比 -56%、capex 翻倍，利润拐点还没到。概率加权 12 个月目标约 397 美元（+8%），赔率一般：250 美元以下才算便宜，320–420 美元是定价充分区，现价不追、等验证或等价格。</strong></p><div class="vf"><div class="ok"><b>✓ 验证</b>2027Q2车主入网+Robotaxi扩城翻倍；FSD净增25万+/季；毛利率守18%</div><div class="no"><b>✕ 证伪</b>Robotaxi冻结或入网再推迟两季；交付连负两季且毛利率<16%</div></div></div><div class="kpis"><div class="kpi"><div class="n">$366.18</div><div class="l">12-15收盘<br>市值约1.45万亿</div></div><div class="kpi"><div class="n">~402倍</div><div class="l">TTM PE<br>2027E约170倍</div></div><div class="kpi"><div class="n">174万</div><div class="l">FSD活跃订阅<br>+67%</div></div><div class="kpi"><div class="n">8城</div><div class="l">Robotaxi<br>无监督运营</div></div></div>
+<nav class="toc"><a href="#sec-1">本周更新（2026-12-2</a><a href="#sec-2">总览</a><a href="#sec-3">财务拆解</a><a href="#sec-4">汽车</a><a href="#sec-5">储能</a><a href="#sec-6">FSD 与 Robotaxi</a><a href="#sec-7">Optimus 与 AI 投</a><a href="#sec-8">治理与事件</a><a href="#sec-9">竞争</a><a href="#sec-10">估值</a><a href="#sec-11">验证与证伪</a><a href="#sec-12">数据缺口</a></nav><section class="rs"><h2 id="sec-1">本周更新（2026-12-21）</h2><p>TSLA 12-18 收 393.33 美元（单日 +4.60%），较 12-15 的 366.18 美元 +7.4%，市值约 1.56 万亿美元（自算），对应 TTM PE 约 432 倍（按 12-15 的 402 倍随股价同比例折算）；仍在 320–420 美元「定价充分」带内，未跨带，距 450 美元「贵」带约 14%，且已基本贴平本页概率加权目标 397 美元（仅剩约 +0.9%）。催化：Seaport Global 12-18 上调目标价至 483 美元（原 475 美元），称 Robotaxi 2027 年底可贡献 20–40 亿美元经常性收入（机构预测，非公司指引）；加州 DMV 确认在审特斯拉无人驾驶测试许可申请（媒体转述）；欧盟成员国 12-15 投票支持 FSD（监督版）全欧盟批准。</p><p>同周负面：12-15 一辆无乘员 Cybercab 在得州 Round Rock 撞上高速护栏（无人受伤，警方初步称避让动作，NHTSA 已与公司联系、未开正式调查），Round Rock/Pflugerville 服务一度暂停、车辆避开 45 英里/小时以上道路，奥斯汀与 Round Rock 服务区被割裂、跨区通行近乎中断（媒体转述）；12-18 洛杉矶法官初步裁定拒绝推翻加州 DMV 关于 Autopilot/FSD 营销误导消费者的认定（媒体转述，与 DMV 在审无人驾驶许可为同一监管线）；12-16 迈阿密海滩一辆 Cybercab 驶入行人步道被骑行者拦停。Q4 交付报告为 1 月初下个验证点（摩根士丹利 12-16 将 Q4 交付预测上调至约 48.5 万辆，机构口径）。</p>
+<div class="verdict"><div class="vlabel">核心判断</div><p class="vhead">12-15 收盘 366.18 美元、市值约 1.45 万亿美元，对应 TTM PE 约 402 倍、2027E PE 约 170 倍——汽车+储能的当期利润只值这个价的零头，九成市值是 Robotaxi/FSD 与 Optimus 的期权。</p><ul><li>基本面在修复（剔积分汽车毛利率回升至 18.1%、FSD 订阅 174 万 +67%、Robotaxi 扩至 8 城），但营收零增长、营业利润同比 -56%、capex 翻倍，利润拐点还没到。</li><li><strong>概率加权 12 个月目标约 397 美元（+8%）</strong>，赔率一般：250 美元以下才算便宜，320–420 美元是定价充分区，现价不追、等验证或等价格。</li></ul><div class="vf"><div class="ok"><b>✓ 验证</b>2027Q2车主入网+Robotaxi扩城翻倍；FSD净增25万+/季；毛利率守18%</div><div class="no"><b>✕ 证伪</b>Robotaxi冻结或入网再推迟两季；交付连负两季且毛利率<16%</div></div></div><div class="kpis"><div class="kpi"><div class="n">$366.18</div><div class="l">12-15收盘<br>市值约1.45万亿</div></div><div class="kpi"><div class="n">~402倍</div><div class="l">TTM PE<br>2027E约170倍</div></div><div class="kpi"><div class="n">174万</div><div class="l">FSD活跃订阅<br>+67%</div></div><div class="kpi"><div class="n">8城</div><div class="l">Robotaxi<br>无监督运营</div></div></div>
 <p class="src">来源：Tesla Q3 2026 Update Deck（8-K 附件，2026-10-21）；股价/市值 Finnhub、StockAnalysis（12-15 收盘）；一致预期 S&amp;P Global 经 StockAnalysis（12-14，47 家）；Robotaxi/Optimus 为公司披露与媒体报道分开标注；比亚迪为港交所季报转述。估值情景为本页自算，假设明示。</p>
 
 </section><section class="rs"><h2 id="sec-2">总览</h2>
@@ -237,53 +252,53 @@ table.data th{color:#5f6368;font-weight:600;white-space:nowrap}
 
 </section><section class="rs"><h2 id="sec-3">1. 财务拆解：收入停滞，利润让位给投入</h2>
 <ul>
-<li>Q3 营收 280.46 亿美元，同比 -0.2%、环比 -0.7%；TTM 营收 1035.7 亿美元，连续两季站上 1000 亿，但增速归零。</li>
+<li><strong>Q3 营收 280.46 亿美元</strong>，同比 -0.2%、环比 -0.7%；TTM 营收 1035.7 亿美元，连续两季站上 1000 亿，但增速归零。</li>
 <li>结构：汽车 205.60 亿（-3%，占 73%）、能源 28.81 亿（-16%）、服务及其他 46.05 亿（+32.5%，含 FSD 订阅与超充）——增长只剩服务线。</li>
-<li>综合毛利率 19.6%（同比 +1.6pp、环比 +2.8pp）；但运营费用 47.76 亿（+39%，研发大增），营业利润 7.18 亿（-56%），营业利润率只剩 2.6%。</li>
-<li>GAAP 净利 7.87 亿（-43%，EPS 0.22 美元）；non-GAAP 净利 16.97 亿（EPS 0.48 美元），差额主要是股权激励——股东真实成本不能当不存在。</li>
+<li><strong>综合毛利率 19.6%（同比 +1.6pp、环比 +2.8pp）</strong>；但运营费用 47.76 亿（+39%，研发大增），营业利润 7.18 亿（-56%），营业利润率只剩 2.6%。</li>
+<li><strong>GAAP 净利 7.87 亿（-43%</strong>，EPS 0.22 美元）；non-GAAP 净利 16.97 亿（EPS 0.48 美元），差额主要是股权激励——股东真实成本不能当不存在。</li>
 <li>现金流：经营现金流 62.63 亿与去年持平，capex 47.32 亿同比 +110%，FCF 15.31 亿（-62%）；TTM FCF 约 33 亿美元，对 1.45 万亿市值是 440 倍 P/FCF。</li>
-<li>资产负债表干净：现金及短投 454.47 亿、债务约 95 亿、净现金约 359 亿，另有 300 亿美元未提取授信。风险不在偿债，在投入回报。</li>
+<li><strong>资产负债表干净</strong>：现金及短投 454.47 亿、债务约 95 亿、净现金约 359 亿，另有 300 亿美元未提取授信。风险不在偿债，在投入回报。</li>
 </ul>
 
 </section><section class="rs"><h2 id="sec-4">2. 汽车：量稳毛利修复，但天花板可见</h2>
 <ul>
-<li>Q3 交付 486,532 辆（-2.1%），产量 464,391 辆，库存降至 11 天、订单积压为四年来最高（公司口径）——需求没有崩。</li>
-<li>Model 3/Y 占交付 98.3%；其他车型（Cybertruck/Semi/S/X）仅 8,295 辆（-48%），S/X 已停产，产品线实际是两款车打天下，Cybercab 是下一款。</li>
-<li>汽车毛利率 18.5%，剔除碳积分 18.1%（Q2 16.3%、去年同期 15.4%）——降价周期里毛利回升，靠成本与亚太结构，含金量高。</li>
-<li>2026 前三季交付 132.5 万辆；比亚迪同期纯电乘用车 163.0 万辆，Q3 单季 76.2 万 vs 特斯拉 48.7 万，纯电销量王座已易主。</li>
+<li><strong>Q3 交付 486,532 辆（-2.1%）</strong>，产量 464,391 辆，库存降至 11 天、订单积压为四年来最高（公司口径）——需求没有崩。</li>
+<li><strong>Model 3/Y 占交付 98.3%</strong>；其他车型（Cybertruck/Semi/S/X）仅 8,295 辆（-48%），S/X 已停产，产品线实际是两款车打天下，Cybercab 是下一款。</li>
+<li><strong>汽车毛利率 18.5%</strong>，剔除碳积分 18.1%（Q2 16.3%、去年同期 15.4%）——降价周期里毛利回升，靠成本与亚太结构，含金量高。</li>
+<li><strong>2026 前三季交付 132.5 万辆</strong>；比亚迪同期纯电乘用车 163.0 万辆，Q3 单季 76.2 万 vs 特斯拉 48.7 万，纯电销量王座已易主。</li>
 <li>定价：Cybercab 售价 29,990 美元（媒体口径）另加 299 美元/月自动驾驶订阅——卖车模式转向卖订阅，单车收入结构被重写，前提是无监督驾驶被监管放行到车主车辆。</li>
 </ul>
 
 </section><section class="rs"><h2 id="sec-5">3. 储能：第二曲线，量增价跌</h2>
 <ul>
-<li>Q3 部署 13.7 GWh（+10%，历史次高），前三季 36.0 GWh；订单率与积压创新高（公司口径），得州 Megafactory 投产（规划 50 GWh）。</li>
-<li>但能源收入 -16% 至 28.81 亿——量增价跌，Megapack 价格竞争与项目结构在压单价。</li>
-<li>能源毛利率 33.1%，含关税退税与电芯保修补偿等一次性因素，不可直接外推；剔除后真实毛利率未披露。</li>
+<li><strong>Q3 部署 13.7 GWh（+10%</strong>，历史次高），前三季 36.0 GWh；订单率与积压创新高（公司口径），得州 Megafactory 投产（规划 50 GWh）。</li>
+<li><strong>但能源收入 -16% 至 28.81 亿——量增价跌</strong>，Megapack 价格竞争与项目结构在压单价。</li>
+<li><strong>能源毛利率 33.1%</strong>，含关税退税与电芯保修补偿等一次性因素，不可直接外推；剔除后真实毛利率未披露。</li>
 </ul>
 
 </section><section class="rs"><h2 id="sec-6">4. FSD 与 Robotaxi：期权开始标价</h2>
 <ul>
-<li>活跃 FSD 订阅 174 万（+67%），Q3 净增 26 万；约半数为 99 美元/月付费订阅，ARR 约 10 亿美元（管理层电话会口径）——只占 TTM 营收 1%，但毛利率接近纯软件。</li>
-<li>北美新车付费渗透 &gt;75%（含首月免费口径，真实付费转化需打折看）；FSD V15 于 11-21 起向 HW4 Model Y 推送，公司称关键接管率降至上一代 1/25（公司自测口径，未经独立验证）。</li>
-<li>Robotaxi 已在 8 城无监督运营（得州 5 城 + 佛州 3 城），累计无监督里程约 1200 万英里（12-10 公司计数器口径）；Cybercab 已载客并开始小批量销售。</li>
+<li><strong>活跃 FSD 订阅 174 万（+67%）</strong>，Q3 净增 26 万；约半数为 99 美元/月付费订阅，ARR 约 10 亿美元（管理层电话会口径）——只占 TTM 营收 1%，但毛利率接近纯软件。</li>
+<li><strong>北美新车付费渗透 &gt;75%（含首月免费口径</strong>，真实付费转化需打折看）；FSD V15 于 11-21 起向 HW4 Model Y 推送，公司称关键接管率降至上一代 1/25（公司自测口径，未经独立验证）。</li>
+<li><strong>Robotaxi 已在 8 城无监督运营（得州 5 城 + 佛州 3 城）</strong>，累计无监督里程约 1200 万英里（12-10 公司计数器口径）；Cybercab 已载客并开始小批量销售。</li>
 <li>关键落差：车主车辆加入 Robotaxi 网络推迟至 2027Q2，且先限现有运营区；马斯克年初称年底进「几十个大城市」，实际 8 城——时间表继续滑，但方向没反转。</li>
-<li>监管是单点风险：联邦层面 NHTSA 框架、欧盟 FSD 审批（意大利 11-20 已批辅助驾驶）、中国 FSD 落地均未完全打开；一起重大事故可冻结扩张。</li>
+<li><strong>监管是单点风险</strong>：联邦层面 NHTSA 框架、欧盟 FSD 审批（意大利 11-20 已批辅助驾驶）、中国 FSD 落地均未完全打开；一起重大事故可冻结扩张。</li>
 </ul>
 
 </section><section class="rs"><h2 id="sec-7">5. Optimus 与 AI 投入：最远的期权，最贵的当期成本</h2>
 <ul>
-<li>Optimus 产线 10 月在 Fremont 投产（股东会口径），年产 100 万台是终局设计目标；「有用的、规模量产的」机器人与外销时点约 2027Q4，AI5 芯片 2027Q2 量产。</li>
+<li><strong>Optimus 产线 10 月在 Fremont 投产（股东会口径）</strong>，年产 100 万台是终局设计目标；「有用的、规模量产的」机器人与外销时点约 2027Q4，AI5 芯片 2027Q2 量产。</li>
 <li>马斯克长期猜想 Optimus 占收入约 80%、Robotaxi/Cybercab 约 15%——这是愿景不是指引，2027 年前对利润表贡献≈0。</li>
-<li>2026 capex 指引约 200 亿美元（自 250 亿下调），投向超算（SI）、机器人与新产线；研发费用同比大增是营业利润腰斩的主因。投入先行、回报后置，中间靠汽车与储能现金流扛。</li>
-<li>xAI 已于 2026-02 被 SpaceX 收购（媒体口径），特斯拉与 xAI/SpaceX 的算力与人才边界、关联交易定价，是治理折价的一部分。</li>
+<li><strong>2026 capex 指引约 200 亿美元（自 250 亿下调）</strong>，投向超算（SI）、机器人与新产线；研发费用同比大增是营业利润腰斩的主因。投入先行、回报后置，中间靠汽车与储能现金流扛。</li>
+<li><strong>xAI 已于 2026-02 被 SpaceX 收购（媒体口径）</strong>，特斯拉与 xAI/SpaceX 的算力与人才边界、关联交易定价，是治理折价的一部分。</li>
 </ul>
 
 </section><section class="rs"><h2 id="sec-8">6. 治理与事件：SpaceX 合并告吹，薪酬包悬顶</h2>
 <ul>
-<li>2026-12-07 特斯拉与 SpaceX 双双 8-K 终止合并谈判（估值分歧），当日股价 -10.36%；媒体称讨论过 10–30% 溢价（CNBC 转述，非公告口径），分析师称需 475 美元以上才谈得成。</li>
+<li><strong>2026-12-07 特斯拉与 SpaceX 双双 8-K 终止合并谈判（估值分歧）</strong>，当日股价 -10.36%；媒体称讨论过 10–30% 溢价（CNBC 转述，非公告口径），分析师称需 475 美元以上才谈得成。</li>
 <li>读法双面：董事会没贱卖（治理加分），但「马斯克帝国合并溢价」从股价里被抽走，短期估值锚下移。</li>
 <li>2025 CEO 绩效奖约 4.237 亿股限制性股票、潜在价值约 1 万亿美元（2025-11 股东批准），尚无批次达成；达成即巨额稀释，达不成即关键人风险，两头都是成本。</li>
-<li>12-03 股东会咨询性通过 2025 高管薪酬（约 1584 亿美元会计价值，非现金、非新授予）；马斯克、Denholm、Straubel 连任董事。</li>
+<li><strong>12-03 股东会咨询性通过 2025 高管薪酬（约 1584 亿美元会计价值</strong>，非现金、非新授予）；马斯克、Denholm、Straubel 连任董事。</li>
 </ul>
 
 </section><section class="rs"><h2 id="sec-9">7. 竞争：比亚迪量与利双超，估值差 16 倍</h2>
@@ -301,8 +316,8 @@ table.data th{color:#5f6368;font-weight:600;white-space:nowrap}
 </section><section class="rs"><h2 id="sec-10">8. 估值：现在价格的买入价值</h2>
 <ul>
 <li>倍数：TTM PE 约 402 倍（GAAP EPS 约 0.91 美元）、2026E PE 约 212 倍（EPS 1.73）、2027E PE 约 170 倍（EPS 2.16）、2028E PE 约 112 倍（EPS 3.26）；PS 约 14.0 倍；EV/EBITDA 约 94 倍（Adj. EBITDA TTM 约 150 亿、净现金约 359 亿，自算）。</li>
-<li>历史带（年末 PE，口径不一）：2022 年约 31–44 倍、2023 年约 41–80 倍、2024 年约 111–182 倍、2025 年约 269–412 倍；5 年中位约 95–97 倍。现价 PE 是中位的 4 倍，处在「利润塌陷 + 叙事高峰」的组合区。</li>
-<li>一致预期（47 家，12-14）：目标价均值 406.72 美元、中位 430 美元、区间 128–600 美元；2027E 营收 1222 亿美元（+14%）、EPS 2.16 美元（+25%），但 2027E EPS 三个月前还是 2.25 美元，预期在下修通道。</li>
+<li><strong>历史带（年末 PE</strong>，口径不一）：2022 年约 31–44 倍、2023 年约 41–80 倍、2024 年约 111–182 倍、2025 年约 269–412 倍；5 年中位约 95–97 倍。现价 PE 是中位的 4 倍，处在「利润塌陷 + 叙事高峰」的组合区。</li>
+<li><strong>一致预期（47 家</strong>，12-14）：目标价均值 406.72 美元、中位 430 美元、区间 128–600 美元；2027E 营收 1222 亿美元（+14%）、EPS 2.16 美元（+25%），但 2027E EPS 三个月前还是 2.25 美元，预期在下修通道。</li>
 <li>反推定价：366 美元 ÷ 2028E EPS 3.26 = 112 倍——市场已把 2028 年利润按三位数倍数买走，2027–2028 任一年落空都没有缓冲。</li>
 </ul>
 <div class="tblwrap"><table class="data"><tr><th>12 个月情景</th><th>假设</th><th>目标价</th><th>概率</th></tr>
@@ -311,7 +326,7 @@ table.data th{color:#5f6368;font-weight:600;white-space:nowrap}
 <tr><td><strong>熊</strong></td><td>监管冻结/事故或交付转负，EPS 下修至约 1.6 美元，150 倍</td><td>240 美元（-34%）</td><td>30%</td></tr>
 </table></div>
 <ul>
-<li>概率加权约 397 美元（+8%），上行 53% 对下行 34%，赔率约 1.6:1 但胜率不满五成——现价买入价值低，属于「好公司、满价格」。</li>
+<li><strong>概率加权约 397 美元（+8%）</strong>，上行 53% 对下行 34%，赔率约 1.6:1 但胜率不满五成——现价买入价值低，属于「好公司、满价格」。</li>
 <li>价格带：&lt;250 美元便宜（仍 116 倍 2027E，但期权白送）；250–320 美元合理偏低，可分批；320–420 美元定价充分，只适合已持有者拿验证换空间；&gt;450 美元贵，需要 Robotaxi 收入已经上报表才配。</li>
 </ul>
 
@@ -323,7 +338,7 @@ table.data th{color:#5f6368;font-weight:600;white-space:nowrap}
 
 </section><details class="fold" id="sec-12"><summary>数据缺口</summary>
 <ul>
-<li>FSD 真实付费转化率（剔首月免费）未披露；Robotaxi 单车经济性（收入/成本/远程接管率）未披露；能源毛利率一次性因素金额未完全拆分；Optimus 实际产量与良率未披露；SpaceX 合并谈判溢价为媒体转述；比亚迪市值为 11 月量级口径；历史 PE 各数据源口径不一，已给区间。</li>
+<li><strong>FSD 真实付费转化率（剔首月免费）未披露</strong>；Robotaxi 单车经济性（收入/成本/远程接管率）未披露；能源毛利率一次性因素金额未完全拆分；Optimus 实际产量与良率未披露；SpaceX 合并谈判溢价为媒体转述；比亚迪市值为 11 月量级口径；历史 PE 各数据源口径不一，已给区间。</li>
 </ul>
 </details><p class="back"><a href="/research/">← 全部研究</a></p></article>
 </div></main>

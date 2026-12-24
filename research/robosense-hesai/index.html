@@ -163,49 +163,61 @@ footer p{margin:4px 0}
 <main><div class="wrap">
 
 <style>
-article.research{max-width:860px;margin:0 auto;font-size:15.5px;line-height:1.75}
-article.research h1{font-size:23px;line-height:1.35;margin:6px 0 6px}
-article.research .meta{margin-bottom:12px}
-.verdict{background:linear-gradient(135deg,#0d1526,#1b2b4d);color:#eef2f8;border-radius:14px;padding:18px 18px 14px;margin:14px 0}
-.verdict .vlabel{color:#f5b301;font-size:12.5px;font-weight:700;letter-spacing:.12em;margin-bottom:8px}
-.verdict p{margin:0;font-size:16px;line-height:1.7}
-.verdict strong{color:#fff}
-.verdict .vf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.verdict .vf div{background:rgba(255,255,255,.07);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.6}
-.verdict .vf b{display:block;font-size:12.5px;margin-bottom:4px}
-.verdict .vf .ok b{color:#2fd08c}.verdict .vf .no b{color:#ff8a7a}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
-.kpi{background:#fff;border:1px solid #e3e6ea;border-top:3px solid #b91c1c;border-radius:10px;padding:12px 10px;text-align:center}
-.kpi .n{font-size:21px;font-weight:800;color:#b91c1c;font-variant-numeric:tabular-nums;line-height:1.2}
-.kpi .l{font-size:12px;color:#6b7280;margin-top:3px;line-height:1.45}
-.toc{position:sticky;top:52px;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;background:#f2f4f7;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+/* 苹果式排版：大留白、短段、清晰层级、手机优先（2026-12-24 Yun 定） */
+article.research{max-width:720px;margin:0 auto;font-size:16.5px;line-height:1.85;color:#1d1d1f;letter-spacing:.01em}
+article.research h1{font-size:30px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:10px 0 10px}
+article.research .meta{color:#86868b;font-size:14px;margin:0 0 28px;line-height:1.6}
+article.research .back{margin:0 0 18px;font-size:14px}
+.verdict{background:#f5f5f7;border-radius:18px;padding:28px 28px 22px;margin:0 0 28px}
+.verdict .vlabel{color:#b91c1c;font-size:13px;font-weight:700;letter-spacing:.14em;margin-bottom:12px}
+.verdict .vhead{font-size:21px;line-height:1.5;font-weight:700;margin:0 0 14px}
+.verdict ul{margin:0;padding:0;list-style:none}
+.verdict ul li{position:relative;padding:7px 0 7px 20px;font-size:16px;line-height:1.75;color:#333336;border-top:1px solid #e3e3e6}
+.verdict ul li::before{content:'';position:absolute;left:2px;top:18px;width:6px;height:6px;border-radius:50%;background:#b91c1c}
+.verdict strong{color:#1d1d1f}
+.verdict .vf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.verdict .vf div{background:#fff;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.7;color:#333336}
+.verdict .vf b{display:block;font-size:13px;margin-bottom:6px}
+.verdict .vf .ok b{color:#188038}.verdict .vf .no b{color:#d93025}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 8px}
+.kpi{background:#f5f5f7;border-radius:14px;padding:18px 10px 14px;text-align:center}
+.kpi .n{font-size:23px;font-weight:700;color:#1d1d1f;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi .l{font-size:12.5px;color:#86868b;margin-top:6px;line-height:1.5}
+.toc{position:sticky;top:52px;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:14px 2px;background:#f2f4f7;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .toc::-webkit-scrollbar{display:none}
-.toc a{flex:0 0 auto;font-size:13px;font-weight:600;color:#1a1d21;background:#fff;border:1px solid #e3e6ea;border-radius:999px;padding:6px 13px}
+.toc a{flex:0 0 auto;font-size:13.5px;font-weight:600;color:#1d1d1f;background:#fff;border:1px solid #e3e3e6;border-radius:999px;padding:7px 14px}
 .toc a:hover{border-color:#b91c1c;color:#b91c1c;text-decoration:none}
-section.rs{background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:6px 18px 16px;margin:14px 0;scroll-margin-top:110px}
-section.rs h2{margin:14px -18px 12px;border-radius:0;font-size:16.5px;line-height:1.45}
-section.rs p{margin:10px 0}
-section.rs li{margin:7px 0}
-section.rs ul,section.rs ol{padding-left:20px}
-.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px -6px;padding:0 6px}
-.tblwrap table.data{min-width:560px;margin:0}
-article.research table.data{font-size:13.5px}
-article.research .chart{margin:14px 0;padding:12px 10px 6px}
-details.fold{background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:14px 18px;margin:14px 0;scroll-margin-top:110px}
-details.fold summary{font-weight:700;font-size:15.5px;cursor:pointer;color:#0d1526;list-style:none}
+section.rs{background:#fff;border-radius:18px;padding:30px 30px 22px;margin:0 0 20px;scroll-margin-top:110px}
+section.rs h2{background:none;color:#1d1d1f;padding:0;margin:0 0 16px;font-size:22px;line-height:1.4;font-weight:700;display:block}
+section.rs h3{font-size:17px;margin:22px 0 8px}
+section.rs p{margin:0 0 16px}
+section.rs ul,section.rs ol{margin:0 0 16px;padding-left:22px}
+section.rs li{margin:0 0 12px;line-height:1.8}
+section.rs li::marker{color:#b91c1c}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px -4px;padding:0 4px}
+.tblwrap table.data{min-width:520px;margin:0}
+article.research table.data{font-size:14.5px;line-height:1.6;border-collapse:collapse;width:100%}
+article.research table.data th{background:#f5f5f7;color:#6e6e73;font-weight:600;text-align:left;padding:10px 12px;border:none;white-space:nowrap}
+article.research table.data td{padding:11px 12px;border-bottom:1px solid #e8e8ec;vertical-align:top;font-variant-numeric:tabular-nums}
+article.research .chart{margin:20px 0;padding:16px 12px 8px;background:#f5f5f7;border:none;border-radius:14px}
+details.fold{background:#fff;border-radius:18px;padding:24px 30px;margin:0 0 20px;scroll-margin-top:110px}
+details.fold summary{font-weight:700;font-size:18px;cursor:pointer;color:#1d1d1f;list-style:none}
 details.fold summary::-webkit-details-marker{display:none}
 details.fold summary::after{content:"展开 ▾";float:right;color:#b91c1c;font-size:13px;font-weight:600}
 details.fold[open] summary::after{content:"收起 ▴"}
-details.fold li{margin:7px 0}
-article.research .src{font-size:12.5px;line-height:1.6}
+details.fold li{margin:0 0 12px}
+article.research .src{font-size:13px;line-height:1.7;color:#86868b}
 @media (max-width:760px){
- article.research{font-size:15px}
- article.research h1{font-size:20px}
- .verdict{padding:16px 15px 12px}.verdict p{font-size:15px}
+ article.research{font-size:16px}
+ article.research h1{font-size:25px}
+ .verdict{padding:22px 20px 16px;border-radius:16px}
+ .verdict .vhead{font-size:19px}
+ .verdict ul li{font-size:15.5px}
  .verdict .vf{grid-template-columns:1fr}
  .kpis{grid-template-columns:repeat(2,1fr)}
- section.rs{padding:4px 14px 14px;border-radius:12px}
- section.rs h2{margin:12px -14px 10px;font-size:15.5px}
+ section.rs{padding:24px 20px 16px;border-radius:16px}
+ section.rs h2{font-size:20px}
+ details.fold{padding:20px}
  .toc{top:96px}
 }
 </style>
@@ -224,7 +236,7 @@ table.data th{color:#5f6368;font-weight:600;white-space:nowrap}
 <p class="back"><a href="/research/">← 深度调研</a></p>
 <h1>速腾聚创 vs 禾赛：同赛道两种赔率——机器人放量对盈利现金垫</h1>
 <p class="meta">深度调研 Project 12 · 速腾聚创 HKEX: 02498 vs 禾赛-W HKEX: 02525（NASDAQ: HSAI）· 数据截至 2026-12-24</p>
-<div class="verdict"><div class="vlabel">核心判断</div><p><strong>两家都已是「半机器人」公司，但赔率来源完全不同。禾赛赢在盈利质量与现金垫——2026Q3营收10.68亿元同比+34.3%、毛利率41.0%、连续六季GAAP盈利、现金储备69.77亿元，装机份额2026年1–10月33.3%居首（盖世第三方数据）；速腾赢在机器人雷达放量速度与估值弹性——Q3营收6.73亿元同比+65.2%、销量57.55万台、机器人及其他雷达前三季42.78万台同比+423.0%，但单客户替换拨备累计1.374亿元把Q3账面毛利率打到3.7%（剔除拨备约21.3%），前三季净亏损3.28亿元、现金及存款约16.0亿元且在变薄。市销率速腾约2.3倍、禾赛约5.1倍（Gemini测算口径，见估值节标注）。事件右侧模型：速腾业务分8/10、炒作分5/10，现金流与盈利闸门均未过；禾赛业务分8/10、炒作分4/10，盈利与现金流闸门已过、估值闸门未过（便宜不成立）。验证看速腾Q4销量破100万台指引+毛利率回20%以上+现金流出收窄，禾赛看SGI第三方收入与毛利率守40%；证伪看速腾再现大额拨备或现金继续快速下降，禾赛看毛利率跌破35%或SGI长期只靠关联方。</strong></p><div class="vf"><div class="ok"><b>✓ 验证</b>1（速腾Q4销量）：2026年报Q4激光雷达销量突破100万台指引兑现，且机器人占比不回落。</div><div class="no"><b>✕ 证伪</b>1：速腾再现单客户大额替换/质量拨备，或拨备继续追加、现金继续快速下降并启动大额增发。</div></div></div>
+<div class="verdict"><div class="vlabel">核心判断</div><p class="vhead">两家都已是「半机器人」公司，但赔率来源完全不同。</p><ul><li>禾赛赢在盈利质量与现金垫——2026Q3营收10.68亿元同比+34.3%、毛利率41.0%、连续六季GAAP盈利、现金储备69.77亿元，装机份额2026年1–10月33.3%居首（盖世第三方数据）；速腾赢在机器人雷达放量速度与估值弹性——Q3营收6.73亿元同比+65.2%、销量57.55万台、机器人及其他雷达前三季42.78万台同比+423.0%，但单客户替换拨备累计1.374亿元把Q3账面毛利率打到3.7%（剔除拨备约21.3%），前三季净亏损3.28亿元、现金及存款约16.0亿元且在变薄。</li><li><strong>市销率速腾约2.3倍、禾赛约5.1倍（Gemini测算口径</strong>，见估值节标注）。</li><li><strong>事件右侧模型</strong>：速腾业务分8/10、炒作分5/10，现金流与盈利闸门均未过；禾赛业务分8/10、炒作分4/10，盈利与现金流闸门已过、估值闸门未过（便宜不成立）。</li><li><strong>验证看速腾Q4销量破100万台指引+毛利率回20%以上+现金流出收窄</strong>，禾赛看SGI第三方收入与毛利率守40%；证伪看速腾再现大额拨备或现金继续快速下降，禾赛看毛利率跌破35%或SGI长期只靠关联方。</li></ul><div class="vf"><div class="ok"><b>✓ 验证</b>1（速腾Q4销量）：2026年报Q4激光雷达销量突破100万台指引兑现，且机器人占比不回落。</div><div class="no"><b>✕ 证伪</b>1：速腾再现单客户大额替换/质量拨备，或拨备继续追加、现金继续快速下降并启动大额增发。</div></div></div><div class="kpis"><div class="kpi"><div class="n">业务8</div><div class="l">速腾/禾赛</div></div><div class="kpi"><div class="n">炒作5/4</div><div class="l">速腾/禾赛</div></div><div class="kpi"><div class="n">闸门未过</div><div class="l">两家均未过</div></div><div class="kpi"><div class="n">02525.HK</div><div class="l">禾赛-W</div></div></div>
 <p class="src">流程与来源：本页以 Gemini Deep Research 报告（2026-12-24）为底稿，关键数字与速腾单篇（Project 11）已核的港交所业绩公告口径逐项对数，不一致以公告为准并在文中标注；Gemini 推算数据（市销率等）与第三方数据（盖世装机份额）逐项标注口径。Gemini 互核由主线随后进行，互核结论如有修正将更新本页。速腾为IFRS口径、禾赛为US GAAP口径，净利科目处理不同不可直接相除；两家机器人分类不同（禾赛机器人含Robotaxi，速腾为机器人及其他），销量占比不可直接比。只用公开信息，不构成投资建议，不写买入推荐。</p>
 
 <nav class="toc"><a href="#sec-1">对比总表</a><a href="#sec-2">业务引擎</a><a href="#sec-3">销量与客户</a><a href="#sec-4">财务与现金流</a><a href="#sec-5">估值</a><a href="#sec-6">竞争与技术路线</a><a href="#sec-7">治理与资本动作</a><a href="#sec-8">风险清单</a><a href="#sec-9">事件右侧模型评分</a><a href="#sec-10">验证点与证伪条件</a></nav><section class="rs"><h2 id="sec-1">对比总表</h2>

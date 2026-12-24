@@ -68,7 +68,10 @@ hr{border:none;border-top:1px solid var(--line);margin:24px 0}
 .feed h2{margin-left:-18px;margin-right:-18px;border-radius:0}
 .feed h2:first-child{margin-top:0;border-radius:12px 12px 0 0}
 .feed ul{list-style:none;margin:0;padding:0}
-.feed li{padding:9px 2px;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.6}
+.feed li{padding:13px 4px 13px 16px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.75;position:relative;color:#2b3038}
+.feed li::before{content:'';position:absolute;left:2px;top:22px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.feed li strong{color:var(--ink);font-size:15.5px}
+.feed li a{font-size:12.5px;white-space:nowrap}
 .feed li:last-child{border-bottom:none}
 .feed .d{color:var(--muted);font-size:12.5px;margin-right:8px;white-space:nowrap}
 /* 榜单卡片 */
@@ -160,49 +163,61 @@ footer p{margin:4px 0}
 <main><div class="wrap">
 
 <style>
-article.research{max-width:860px;margin:0 auto;font-size:15.5px;line-height:1.75}
-article.research h1{font-size:23px;line-height:1.35;margin:6px 0 6px}
-article.research .meta{margin-bottom:12px}
-.verdict{background:linear-gradient(135deg,#0d1526,#1b2b4d);color:#eef2f8;border-radius:14px;padding:18px 18px 14px;margin:14px 0}
-.verdict .vlabel{color:#f5b301;font-size:12.5px;font-weight:700;letter-spacing:.12em;margin-bottom:8px}
-.verdict p{margin:0;font-size:16px;line-height:1.7}
-.verdict strong{color:#fff}
-.verdict .vf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.verdict .vf div{background:rgba(255,255,255,.07);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.6}
-.verdict .vf b{display:block;font-size:12.5px;margin-bottom:4px}
-.verdict .vf .ok b{color:#2fd08c}.verdict .vf .no b{color:#ff8a7a}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
-.kpi{background:#fff;border:1px solid #e3e6ea;border-top:3px solid #b91c1c;border-radius:10px;padding:12px 10px;text-align:center}
-.kpi .n{font-size:21px;font-weight:800;color:#b91c1c;font-variant-numeric:tabular-nums;line-height:1.2}
-.kpi .l{font-size:12px;color:#6b7280;margin-top:3px;line-height:1.45}
-.toc{position:sticky;top:52px;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;background:#f2f4f7;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+/* 苹果式排版：大留白、短段、清晰层级、手机优先（2026-12-24 Yun 定） */
+article.research{max-width:720px;margin:0 auto;font-size:16.5px;line-height:1.85;color:#1d1d1f;letter-spacing:.01em}
+article.research h1{font-size:30px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:10px 0 10px}
+article.research .meta{color:#86868b;font-size:14px;margin:0 0 28px;line-height:1.6}
+article.research .back{margin:0 0 18px;font-size:14px}
+.verdict{background:#f5f5f7;border-radius:18px;padding:28px 28px 22px;margin:0 0 28px}
+.verdict .vlabel{color:#b91c1c;font-size:13px;font-weight:700;letter-spacing:.14em;margin-bottom:12px}
+.verdict .vhead{font-size:21px;line-height:1.5;font-weight:700;margin:0 0 14px}
+.verdict ul{margin:0;padding:0;list-style:none}
+.verdict ul li{position:relative;padding:7px 0 7px 20px;font-size:16px;line-height:1.75;color:#333336;border-top:1px solid #e3e3e6}
+.verdict ul li::before{content:'';position:absolute;left:2px;top:18px;width:6px;height:6px;border-radius:50%;background:#b91c1c}
+.verdict strong{color:#1d1d1f}
+.verdict .vf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.verdict .vf div{background:#fff;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.7;color:#333336}
+.verdict .vf b{display:block;font-size:13px;margin-bottom:6px}
+.verdict .vf .ok b{color:#188038}.verdict .vf .no b{color:#d93025}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 8px}
+.kpi{background:#f5f5f7;border-radius:14px;padding:18px 10px 14px;text-align:center}
+.kpi .n{font-size:23px;font-weight:700;color:#1d1d1f;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi .l{font-size:12.5px;color:#86868b;margin-top:6px;line-height:1.5}
+.toc{position:sticky;top:52px;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:14px 2px;background:#f2f4f7;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .toc::-webkit-scrollbar{display:none}
-.toc a{flex:0 0 auto;font-size:13px;font-weight:600;color:#1a1d21;background:#fff;border:1px solid #e3e6ea;border-radius:999px;padding:6px 13px}
+.toc a{flex:0 0 auto;font-size:13.5px;font-weight:600;color:#1d1d1f;background:#fff;border:1px solid #e3e3e6;border-radius:999px;padding:7px 14px}
 .toc a:hover{border-color:#b91c1c;color:#b91c1c;text-decoration:none}
-section.rs{background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:6px 18px 16px;margin:14px 0;scroll-margin-top:110px}
-section.rs h2{margin:14px -18px 12px;border-radius:0;font-size:16.5px;line-height:1.45}
-section.rs p{margin:10px 0}
-section.rs li{margin:7px 0}
-section.rs ul,section.rs ol{padding-left:20px}
-.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px -6px;padding:0 6px}
-.tblwrap table.data{min-width:560px;margin:0}
-article.research table.data{font-size:13.5px}
-article.research .chart{margin:14px 0;padding:12px 10px 6px}
-details.fold{background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:14px 18px;margin:14px 0;scroll-margin-top:110px}
-details.fold summary{font-weight:700;font-size:15.5px;cursor:pointer;color:#0d1526;list-style:none}
+section.rs{background:#fff;border-radius:18px;padding:30px 30px 22px;margin:0 0 20px;scroll-margin-top:110px}
+section.rs h2{background:none;color:#1d1d1f;padding:0;margin:0 0 16px;font-size:22px;line-height:1.4;font-weight:700;display:block}
+section.rs h3{font-size:17px;margin:22px 0 8px}
+section.rs p{margin:0 0 16px}
+section.rs ul,section.rs ol{margin:0 0 16px;padding-left:22px}
+section.rs li{margin:0 0 12px;line-height:1.8}
+section.rs li::marker{color:#b91c1c}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px -4px;padding:0 4px}
+.tblwrap table.data{min-width:520px;margin:0}
+article.research table.data{font-size:14.5px;line-height:1.6;border-collapse:collapse;width:100%}
+article.research table.data th{background:#f5f5f7;color:#6e6e73;font-weight:600;text-align:left;padding:10px 12px;border:none;white-space:nowrap}
+article.research table.data td{padding:11px 12px;border-bottom:1px solid #e8e8ec;vertical-align:top;font-variant-numeric:tabular-nums}
+article.research .chart{margin:20px 0;padding:16px 12px 8px;background:#f5f5f7;border:none;border-radius:14px}
+details.fold{background:#fff;border-radius:18px;padding:24px 30px;margin:0 0 20px;scroll-margin-top:110px}
+details.fold summary{font-weight:700;font-size:18px;cursor:pointer;color:#1d1d1f;list-style:none}
 details.fold summary::-webkit-details-marker{display:none}
 details.fold summary::after{content:"展开 ▾";float:right;color:#b91c1c;font-size:13px;font-weight:600}
 details.fold[open] summary::after{content:"收起 ▴"}
-details.fold li{margin:7px 0}
-article.research .src{font-size:12.5px;line-height:1.6}
+details.fold li{margin:0 0 12px}
+article.research .src{font-size:13px;line-height:1.7;color:#86868b}
 @media (max-width:760px){
- article.research{font-size:15px}
- article.research h1{font-size:20px}
- .verdict{padding:16px 15px 12px}.verdict p{font-size:15px}
+ article.research{font-size:16px}
+ article.research h1{font-size:25px}
+ .verdict{padding:22px 20px 16px;border-radius:16px}
+ .verdict .vhead{font-size:19px}
+ .verdict ul li{font-size:15.5px}
  .verdict .vf{grid-template-columns:1fr}
  .kpis{grid-template-columns:repeat(2,1fr)}
- section.rs{padding:4px 14px 14px;border-radius:12px}
- section.rs h2{margin:12px -14px 10px;font-size:15.5px}
+ section.rs{padding:24px 20px 16px;border-radius:16px}
+ section.rs h2{font-size:20px}
+ details.fold{padding:20px}
  .toc{top:96px}
 }
 </style>
@@ -221,7 +236,7 @@ table.data th{color:#5f6368;font-weight:600;white-space:nowrap}
 <p class="back"><a href="/research/">← 深度调研</a></p>
 <h1>速腾聚创深度调研：机器人雷达销量+423%，现金垫只剩约16亿</h1>
 <p class="meta">深度调研 Project 11 · HKEX: 02498 · 数据截至 2026-12-24（股价为 12-18 盘中转述）</p>
-<div class="verdict"><div class="vlabel">核心判断</div><p><strong>速腾聚创的业务量拐点已经确认，盈利与现金流拐点都没有。2026Q3营收6.73亿元同比+65.2%、激光雷达销量57.55万台同比+210.1%（机器人及其他14.52万台+309.0%），前三季机器人雷达42.78万台+423.0%并成为产品毛利主要来源；但Q3为一名整车厂客户产品替换计提1.19亿元拨备，账面毛利率只剩3.7%（剔除计提约21.3%，仍低于去年同期23.9%），Q3净亏损1.68亿同比扩大67.9%，前三季经营现金流出9.46亿，现金及存款从2025年末26.19亿降至2026-09-30约16.0亿。事件右侧模型：业务分8/10、炒作分5/10，闸门状态——现金流闸门未过（经营现金流未转正、现金垫在变薄），盈利闸门未过（剔除一次性计提后仍亏损）。验证看Q4单季销量破100万台指引兑现且毛利率回到20%以上、经营现金流出收窄；证伪看再现大额替换拨备、现金继续快速下降或Q4销量不及指引。</strong></p><div class="vf"><div class="ok"><b>✓ 验证</b>1（Q4销量）：2026年报Q4激光雷达销量突破100万台指引兑现，且机器人占比不回落。</div><div class="no"><b>✕ 证伪</b>1：再现单客户大额替换/质量拨备，或计提继续追加。</div></div></div>
+<div class="verdict"><div class="vlabel">核心判断</div><p class="vhead">速腾聚创的业务量拐点已经确认，盈利与现金流拐点都没有。</p><ul><li>2026Q3营收6.73亿元同比+65.2%、激光雷达销量57.55万台同比+210.1%（机器人及其他14.52万台+309.0%），前三季机器人雷达42.78万台+423.0%并成为产品毛利主要来源；但Q3为一名整车厂客户产品替换计提1.19亿元拨备，账面毛利率只剩3.7%（剔除计提约21.3%，仍低于去年同期23.9%），Q3净亏损1.68亿同比扩大67.9%，前三季经营现金流出9.46亿，现金及存款从2025年末26.19亿降至2026-09-30约16.0亿。</li><li><strong>事件右侧模型</strong>：业务分8/10、炒作分5/10，闸门状态——现金流闸门未过（经营现金流未转正、现金垫在变薄），盈利闸门未过（剔除一次性计提后仍亏损）。</li><li><strong>验证看Q4单季销量破100万台指引兑现且毛利率回到20%以上、经营现金流出收窄</strong>；证伪看再现大额替换拨备、现金继续快速下降或Q4销量不及指引。</li></ul><div class="vf"><div class="ok"><b>✓ 验证</b>1（Q4销量）：2026年报Q4激光雷达销量突破100万台指引兑现，且机器人占比不回落。</div><div class="no"><b>✕ 证伪</b>1：再现单客户大额替换/质量拨备，或计提继续追加。</div></div></div><div class="kpis"><div class="kpi"><div class="n">+423%</div><div class="l">机器人雷达销量</div></div><div class="kpi"><div class="n">约16亿</div><div class="l">现金垫</div></div><div class="kpi"><div class="n">02498.HK</div><div class="l">速腾聚创</div></div><div class="kpi"><div class="n">业务8/炒作5</div><div class="l">事件右侧评分</div></div></div>
 <p class="src">来源：速腾聚创2026年前三季度未经审核业绩公告（港交所，2026-11-25）经多家媒体与券商点评转述交叉核对；2026年中报披露（空间相机/关节/触觉口径转述）；12-17与深圳曦元框架协议公告转述；股价14.31港元为2026-12-18盘中转述（涨5.29%）。本页未跑 Gemini Deep Research 与互核（执行环境无浏览器权限），替代为官方公告口径与多源复核，缺口逐项标注。只用公开信息，不构成投资建议，不写买入推荐。</p>
 
 <nav class="toc"><a href="#sec-1">总览</a><a href="#sec-2">财务拆解</a><a href="#sec-3">机器人业务</a><a href="#sec-4">车载ADAS</a><a href="#sec-5">现金流与资产负债表</a><a href="#sec-6">空间相机与新模组</a><a href="#sec-7">竞争格局</a><a href="#sec-8">6A. 与禾赛-W（0252</a><a href="#sec-9">承诺与指引逐项</a><a href="#sec-10">治理与股价</a><a href="#sec-11">风险清单（写透）</a><a href="#sec-12">验证点与证伪条件</a></nav><section class="rs"><h2 id="sec-1">总览</h2>
@@ -238,17 +253,17 @@ table.data th{color:#5f6368;font-weight:600;white-space:nowrap}
 <ul>
 <li>量价背离：Q3销量+210.1%而营收只+65.2%，前三季销量+186.2%而营收+42.2%——单台均价大幅下行是算术必然（本页自算方向，公告未披露ASP）。机器人雷达单价低于车载主雷达、车载以价换量，两条线都在压均价。</li>
 <li>计提解剖：Q3计提约1.187亿元、前三季累计约1.374亿元，为一名整车厂客户车辆所用激光雷达替换为全新产品的已发生及预计成本；上半年已计提约1870万元（中报口径转述），即同一事项跨两个季度发生，不是纯粹单季突发。2.01万台替换用雷达从销量统计中扣减。客户未具名、替换原因未披露——是质量问题、产品迭代还是商务安排，公开信息无法区分，这是本页最大信息缺口。</li>
-<li>剔除计提后的真实盈利：Q3毛利率约21.3%、净亏损约0.49亿（券商测算，亏损同比收窄约51%）；前三季毛利率约22.7%。即便把计提全加回，公司仍在亏损、毛利率仍低于去年同期，盈利拐点不能靠「一次性」解释掉。</li>
+<li><strong>剔除计提后的真实盈利</strong>：Q3毛利率约21.3%、净亏损约0.49亿（券商测算，亏损同比收窄约51%）；前三季毛利率约22.7%。即便把计提全加回，公司仍在亏损、毛利率仍低于去年同期，盈利拐点不能靠「一次性」解释掉。</li>
 <li>费用纪律：Q3研发1.85亿、销售0.39亿、行政0.68亿，三项合计同比增约11%，远低于营收增速（媒体拆解转述）；前三季研发5.31亿同比+8.7%。亏损主因不在费用失控，在毛利被计提与降价双杀。</li>
-<li>其他收益对冲：Q3其他收益净额约0.90亿（主要为金融资产公允价值收益，转述），没有这笔，Q3亏损更深。靠投资收益补经营亏损不可持续。</li>
+<li><strong>其他收益对冲</strong>：Q3其他收益净额约0.90亿（主要为金融资产公允价值收益，转述），没有这笔，Q3亏损更深。靠投资收益补经营亏损不可持续。</li>
 <li>历史亏损：2023–2025年净亏损分别约43.31亿、4.82亿、1.45亿（媒体转述，2023年含大额优先股公允价值变动等非现金项）；FY2025营收约19.41亿、毛利率约26.5%（第三方整理转述）。亏损在收窄的趋势2026年被计提打断。</li>
 </ul>
 
 </section><section class="rs"><h2 id="sec-3">2. 机器人业务：第二曲线成立，利润成色待拆</h2>
 <ul>
-<li>销量证据最硬：机器人及其他雷达前三季42.78万台+423.0%，Q3单季14.52万台+309.0%、环比约+49.5%（券商转述）。公司称服务全球超3400家机器人客户，合作名单含宇树、智元、众擎、银河通用、越疆等（公司口径转述，单客订单金额未披露）。</li>
+<li><strong>销量证据最硬</strong>：机器人及其他雷达前三季42.78万台+423.0%，Q3单季14.52万台+309.0%、环比约+49.5%（券商转述）。公司称服务全球超3400家机器人客户，合作名单含宇树、智元、众擎、银河通用、越疆等（公司口径转述，单客订单金额未披露）。</li>
 <li>收入结构：CEO业绩沟通会口径，机器人与车载收入结构维持5:5至6:4区间（转述）；公告称机器人产品收入占比接近一半、为产品毛利主要来源。但公司按单一分部披露，不拆机器人收入与毛利率——「毛利主要来源」无法用报表数字复核，标未证实。</li>
-<li>具身整机已剥离：2026年9月以约5987.8万元将具身机器人整机研发、制造及销售业务出售给深圳曦元机器人（转述）；12-17又与曦元签框架协议，2026-12-17至2027-12-31向其提供动力及感知模组、工程服务等（公告转述，金额未披露）。定位从造整机退回卖模组，收入确定性取决于曦元的出货，关联交易定价需在年报核。</li>
+<li><strong>具身整机已剥离</strong>：2026年9月以约5987.8万元将具身机器人整机研发、制造及销售业务出售给深圳曦元机器人（转述）；12-17又与曦元签框架协议，2026-12-17至2027-12-31向其提供动力及感知模组、工程服务等（公告转述，金额未披露）。定位从造整机退回卖模组，收入确定性取决于曦元的出货，关联交易定价需在年报核。</li>
 <li>触觉靠外延：12月参与具身触觉企业猿声科技超亿元融资（产业合作伙伴身份，金额未披露，转述）。自家触觉产品收入未见披露，用股权补能力与现金垫变薄同时发生，资金纪律要盯。</li>
 </ul>
 
@@ -257,7 +272,7 @@ table.data th{color:#5f6368;font-weight:600;white-space:nowrap}
 <li>定点与量产：截至2026-09-30，36家整车厂及一级供应商、197款车型定点、91款SOP量产（公司口径转述）；Q1末为177款定点/69款量产，两个季度新增20款定点、22款量产。定点转量产在加速。</li>
 <li>多雷达增量：「1+n」组合（前向主雷达+全固态补盲雷达）开始上车，单车搭载量从一颗向多颗延伸（公司口径转述），是Q4冲刺单季100万台的支撑之一。</li>
 <li>价格战：车载雷达行业长期以价换量，均价下行已反映在量价背离里；剔除计提后毛利率21.3%仍低于去年23.9%，且Q2毛利率21.85%已在下行通道。ADAS销量+186.7%换来的营收弹性被降价吃掉大半。</li>
-<li>客户集中实锤：单一整车厂客户的替换事项一季计提1.19亿，相当于Q3营收的17.6%（本页自算）。一个客户的产品问题就能打穿单季毛利率，客户集中度与质量/迭代风险不是理论风险，是已发生的损失。客户未具名，后续是否追加计提是年报第一核查项。</li>
+<li><strong>客户集中实锤</strong>：单一整车厂客户的替换事项一季计提1.19亿，相当于Q3营收的17.6%（本页自算）。一个客户的产品问题就能打穿单季毛利率，客户集中度与质量/迭代风险不是理论风险，是已发生的损失。客户未具名，后续是否追加计提是年报第一核查项。</li>
 </ul>
 
 </section><section class="rs"><h2 id="sec-5">4. 现金流与资产负债表：安全垫在收窄</h2>
@@ -300,21 +315,21 @@ table.data th{color:#5f6368;font-weight:600;white-space:nowrap}
 <li><strong>各自优势：</strong>禾赛赢在盈利质量与现金垫——41%毛利率、连续六季盈利、69.77亿现金储备、份额与欧洲定点，价格战里能熬且有钱投新业务；速腾赢在机器人雷达放量速度（前三季+423% vs 禾赛机器人出货Q3+51.1%）、营收增速与估值弹性（市销率约2.2倍 vs 约5.3倍、回撤66% vs 39%）。</li>
 <li><strong>速腾赔率来自什么：</strong>不是来自当前盈利，而是来自「机器人放量持续+毛利率修复+现金流收窄」三件事同时兑现时的估值修复——Q4销量破100万台指引、毛利率回20%以上、经营现金流出收窄，任何一件落空，低估值都只是价值陷阱。业务8/炒作5、闸门未过的口径不变：业务量已确认，现金流与盈利闸门未过。</li>
 <li><strong>什么情况下禾赛更值得选：</strong>若优先级是确定性而非弹性——要盈利、要现金垫、要份额与海外定点，且能接受约5.3倍市销率与SGI关联交易折价；或速腾再现大额拨备、现金继续快速下降、Q4指引落空时，禾赛是同赛道里唯一不用赌扭亏的选择。反之，若验证点逐项兑现，速腾的修复弹性大于禾赛。</li>
-<li>本节不构成投资建议，不写买入推荐；空间相机未证实、Gemini互核未跑的标注保留。</li>
+<li><strong>本节不构成投资建议</strong>，不写买入推荐；空间相机未证实、Gemini互核未跑的标注保留。</li>
 </ul>
 
 </section><section class="rs"><h2 id="sec-9">7. 承诺与指引逐项</h2>
 <ul>
-<li>Q4销量指引：公司预计2026Q4激光雷达销量突破100万台、单季出货有望全球第一（业绩沟通会口径转述）。这是最近的硬验证点，2026年报见分晓。</li>
-<li>收入结构指引：机器人与车载收入5:5至6:4（CEO口径转述），无金额指引。</li>
+<li><strong>Q4销量指引</strong>：公司预计2026Q4激光雷达销量突破100万台、单季出货有望全球第一（业绩沟通会口径转述）。这是最近的硬验证点，2026年报见分晓。</li>
+<li><strong>收入结构指引</strong>：机器人与车载收入5:5至6:4（CEO口径转述），无金额指引。</li>
 <li>空间相机：2027年全面量产（中报口径），无收入指引。</li>
-<li>曦元框架协议：2026-12-17至2027-12-31提供模组与服务（公告转述），无金额上限披露（转述口径，年报核）。</li>
+<li><strong>曦元框架协议</strong>：2026-12-17至2027-12-31提供模组与服务（公告转述），无金额上限披露（转述口径，年报核）。</li>
 <li>盈利指引：公司未给扭亏时间表；券商预测2027年或实现持续性单季盈利（第三方预测，非公司承诺）。</li>
 </ul>
 
 </section><section class="rs"><h2 id="sec-10">8. 治理与股价</h2>
 <ul>
-<li>公司2014年成立，2024年港股上市（激光雷达第一股叙事）；CEO邱纯潮。控股股东持股、解禁安排本页未核原文，标未核实，年报/招股书核。</li>
+<li><strong>公司2014年成立</strong>，2024年港股上市（激光雷达第一股叙事）；CEO邱纯潮。控股股东持股、解禁安排本页未核原文，标未核实，年报/招股书核。</li>
 <li>股价：2026-11-25收13.06港元（跌4.04%，转述）；12-18盘中14.31港元（涨5.29%，曦元框架协议消息）。市值约65亿港元量级（第三方12月中旬转述，未实时核）。</li>
 <li>估值锚：以2026年营收券商预测约27.6–28亿人民币计，市值/收入约2.3倍量级（本页粗算，汇率与预测均为转述口径）。亏损公司无PE锚，定价买的是机器人放量与扭亏期权。</li>
 </ul>

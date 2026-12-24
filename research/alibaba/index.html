@@ -68,7 +68,10 @@ hr{border:none;border-top:1px solid var(--line);margin:24px 0}
 .feed h2{margin-left:-18px;margin-right:-18px;border-radius:0}
 .feed h2:first-child{margin-top:0;border-radius:12px 12px 0 0}
 .feed ul{list-style:none;margin:0;padding:0}
-.feed li{padding:9px 2px;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.6}
+.feed li{padding:13px 4px 13px 16px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.75;position:relative;color:#2b3038}
+.feed li::before{content:'';position:absolute;left:2px;top:22px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.feed li strong{color:var(--ink);font-size:15.5px}
+.feed li a{font-size:12.5px;white-space:nowrap}
 .feed li:last-child{border-bottom:none}
 .feed .d{color:var(--muted);font-size:12.5px;margin-right:8px;white-space:nowrap}
 /* 榜单卡片 */
@@ -160,49 +163,61 @@ footer p{margin:4px 0}
 <main><div class="wrap">
 
 <style>
-article.research{max-width:860px;margin:0 auto;font-size:15.5px;line-height:1.75}
-article.research h1{font-size:23px;line-height:1.35;margin:6px 0 6px}
-article.research .meta{margin-bottom:12px}
-.verdict{background:linear-gradient(135deg,#0d1526,#1b2b4d);color:#eef2f8;border-radius:14px;padding:18px 18px 14px;margin:14px 0}
-.verdict .vlabel{color:#f5b301;font-size:12.5px;font-weight:700;letter-spacing:.12em;margin-bottom:8px}
-.verdict p{margin:0;font-size:16px;line-height:1.7}
-.verdict strong{color:#fff}
-.verdict .vf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.verdict .vf div{background:rgba(255,255,255,.07);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.6}
-.verdict .vf b{display:block;font-size:12.5px;margin-bottom:4px}
-.verdict .vf .ok b{color:#2fd08c}.verdict .vf .no b{color:#ff8a7a}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
-.kpi{background:#fff;border:1px solid #e3e6ea;border-top:3px solid #b91c1c;border-radius:10px;padding:12px 10px;text-align:center}
-.kpi .n{font-size:21px;font-weight:800;color:#b91c1c;font-variant-numeric:tabular-nums;line-height:1.2}
-.kpi .l{font-size:12px;color:#6b7280;margin-top:3px;line-height:1.45}
-.toc{position:sticky;top:52px;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;background:#f2f4f7;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+/* 苹果式排版：大留白、短段、清晰层级、手机优先（2026-12-24 Yun 定） */
+article.research{max-width:720px;margin:0 auto;font-size:16.5px;line-height:1.85;color:#1d1d1f;letter-spacing:.01em}
+article.research h1{font-size:30px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:10px 0 10px}
+article.research .meta{color:#86868b;font-size:14px;margin:0 0 28px;line-height:1.6}
+article.research .back{margin:0 0 18px;font-size:14px}
+.verdict{background:#f5f5f7;border-radius:18px;padding:28px 28px 22px;margin:0 0 28px}
+.verdict .vlabel{color:#b91c1c;font-size:13px;font-weight:700;letter-spacing:.14em;margin-bottom:12px}
+.verdict .vhead{font-size:21px;line-height:1.5;font-weight:700;margin:0 0 14px}
+.verdict ul{margin:0;padding:0;list-style:none}
+.verdict ul li{position:relative;padding:7px 0 7px 20px;font-size:16px;line-height:1.75;color:#333336;border-top:1px solid #e3e3e6}
+.verdict ul li::before{content:'';position:absolute;left:2px;top:18px;width:6px;height:6px;border-radius:50%;background:#b91c1c}
+.verdict strong{color:#1d1d1f}
+.verdict .vf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.verdict .vf div{background:#fff;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.7;color:#333336}
+.verdict .vf b{display:block;font-size:13px;margin-bottom:6px}
+.verdict .vf .ok b{color:#188038}.verdict .vf .no b{color:#d93025}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 8px}
+.kpi{background:#f5f5f7;border-radius:14px;padding:18px 10px 14px;text-align:center}
+.kpi .n{font-size:23px;font-weight:700;color:#1d1d1f;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi .l{font-size:12.5px;color:#86868b;margin-top:6px;line-height:1.5}
+.toc{position:sticky;top:52px;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:14px 2px;background:#f2f4f7;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .toc::-webkit-scrollbar{display:none}
-.toc a{flex:0 0 auto;font-size:13px;font-weight:600;color:#1a1d21;background:#fff;border:1px solid #e3e6ea;border-radius:999px;padding:6px 13px}
+.toc a{flex:0 0 auto;font-size:13.5px;font-weight:600;color:#1d1d1f;background:#fff;border:1px solid #e3e3e6;border-radius:999px;padding:7px 14px}
 .toc a:hover{border-color:#b91c1c;color:#b91c1c;text-decoration:none}
-section.rs{background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:6px 18px 16px;margin:14px 0;scroll-margin-top:110px}
-section.rs h2{margin:14px -18px 12px;border-radius:0;font-size:16.5px;line-height:1.45}
-section.rs p{margin:10px 0}
-section.rs li{margin:7px 0}
-section.rs ul,section.rs ol{padding-left:20px}
-.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px -6px;padding:0 6px}
-.tblwrap table.data{min-width:560px;margin:0}
-article.research table.data{font-size:13.5px}
-article.research .chart{margin:14px 0;padding:12px 10px 6px}
-details.fold{background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:14px 18px;margin:14px 0;scroll-margin-top:110px}
-details.fold summary{font-weight:700;font-size:15.5px;cursor:pointer;color:#0d1526;list-style:none}
+section.rs{background:#fff;border-radius:18px;padding:30px 30px 22px;margin:0 0 20px;scroll-margin-top:110px}
+section.rs h2{background:none;color:#1d1d1f;padding:0;margin:0 0 16px;font-size:22px;line-height:1.4;font-weight:700;display:block}
+section.rs h3{font-size:17px;margin:22px 0 8px}
+section.rs p{margin:0 0 16px}
+section.rs ul,section.rs ol{margin:0 0 16px;padding-left:22px}
+section.rs li{margin:0 0 12px;line-height:1.8}
+section.rs li::marker{color:#b91c1c}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px -4px;padding:0 4px}
+.tblwrap table.data{min-width:520px;margin:0}
+article.research table.data{font-size:14.5px;line-height:1.6;border-collapse:collapse;width:100%}
+article.research table.data th{background:#f5f5f7;color:#6e6e73;font-weight:600;text-align:left;padding:10px 12px;border:none;white-space:nowrap}
+article.research table.data td{padding:11px 12px;border-bottom:1px solid #e8e8ec;vertical-align:top;font-variant-numeric:tabular-nums}
+article.research .chart{margin:20px 0;padding:16px 12px 8px;background:#f5f5f7;border:none;border-radius:14px}
+details.fold{background:#fff;border-radius:18px;padding:24px 30px;margin:0 0 20px;scroll-margin-top:110px}
+details.fold summary{font-weight:700;font-size:18px;cursor:pointer;color:#1d1d1f;list-style:none}
 details.fold summary::-webkit-details-marker{display:none}
 details.fold summary::after{content:"展开 ▾";float:right;color:#b91c1c;font-size:13px;font-weight:600}
 details.fold[open] summary::after{content:"收起 ▴"}
-details.fold li{margin:7px 0}
-article.research .src{font-size:12.5px;line-height:1.6}
+details.fold li{margin:0 0 12px}
+article.research .src{font-size:13px;line-height:1.7;color:#86868b}
 @media (max-width:760px){
- article.research{font-size:15px}
- article.research h1{font-size:20px}
- .verdict{padding:16px 15px 12px}.verdict p{font-size:15px}
+ article.research{font-size:16px}
+ article.research h1{font-size:25px}
+ .verdict{padding:22px 20px 16px;border-radius:16px}
+ .verdict .vhead{font-size:19px}
+ .verdict ul li{font-size:15.5px}
  .verdict .vf{grid-template-columns:1fr}
  .kpis{grid-template-columns:repeat(2,1fr)}
- section.rs{padding:4px 14px 14px;border-radius:12px}
- section.rs h2{margin:12px -14px 10px;font-size:15.5px}
+ section.rs{padding:24px 20px 16px;border-radius:16px}
+ section.rs h2{font-size:20px}
+ details.fold{padding:20px}
  .toc{top:96px}
 }
 </style>
@@ -221,7 +236,7 @@ table.data th{color:#5f6368;font-weight:600;white-space:nowrap}
 <p class="back"><a href="/research/">← 深度调研</a></p>
 <h1>阿里巴巴深度调研：云在爆发，电商在供血，自由现金流在失血</h1>
 <p class="meta">深度调研 Project 9 · HKEX: 9988 / NYSE: BABA · 数据截至 2026-12-21（股价为 12-18 收盘）</p>
-<div class="verdict"><div class="vlabel">核心判断</div><p><strong>阿里已不是电商公司定价，而是「电商现金牛 + 中国AI云龙头」的双引擎定价。FY27Q2（截至2026-09-30）AI云与算力收入609.73亿元同比+53%、外部客户+64%、AI产品收入179.18亿元连续13季三位数增长、云EBITA利润率升至14.5%——营收拐点已经确认，不是预期。但代价同样确认：单季资本开支504.77亿元（+60%）、自由现金流流出344.72亿元、AI实验室与应用单季亏损105.03亿元，云赚的88.38亿不够填应用端的坑。12-18收81.45港元、市值约1.62万亿港元、PE约12.6倍，股价较52周高174.20港元腰斩过半：市场买的是「投入回报率」的不确定性，不是业务本身。验证看云增速守40%+与FCF转正时点，证伪看云增速跌破20%或电商EBITA重新下滑。</strong></p><div class="vf"><div class="ok"><b>✓ 验证</b>云外部收入增速连续两季守40%以上且利润率向18–20%爬；FCF单季转正或capex环比见顶；CMR同口径增速回升至5%以上；AI应用亏损环比收窄。</div><div class="no"><b>✕ 证伪</b>云增速跌破20%或利润率跌回10%以下；FCF流出继续扩大且再融资稀释；电商EBITA同比转负；真武V900量产推迟两个季度以上。</div></div></div><div class="kpis"><div class="kpi"><div class="n">+53%</div><div class="l">AI云与算力收入<br>FY27Q2同比</div></div><div class="kpi"><div class="n">14.5%</div><div class="l">云EBITA利润率<br>88.38亿+121%</div></div><div class="kpi"><div class="n">-344.7亿</div><div class="l">单季自由现金流<br>capex 504.8亿</div></div><div class="kpi"><div class="n">81.45港元</div><div class="l">12-18收盘<br>PE约12.6倍</div></div></div>
+<div class="verdict"><div class="vlabel">核心判断</div><p class="vhead">阿里已不是电商公司定价，而是「电商现金牛 + 中国AI云龙头」的双引擎定价。</p><ul><li>FY27Q2（截至2026-09-30）AI云与算力收入609.73亿元同比+53%、外部客户+64%、AI产品收入179.18亿元连续13季三位数增长、云EBITA利润率升至14.5%——营收拐点已经确认，不是预期。</li><li><strong>但代价同样确认</strong>：单季资本开支504.77亿元（+60%）、自由现金流流出344.72亿元、AI实验室与应用单季亏损105.03亿元，云赚的88.38亿不够填应用端的坑。</li><li><strong>12-18收81.45港元、市值约1.62万亿港元、PE约12.6倍</strong>，股价较52周高174.20港元腰斩过半：市场买的是「投入回报率」的不确定性，不是业务本身。</li><li><strong>验证看云增速守40%+与FCF转正时点</strong>，证伪看云增速跌破20%或电商EBITA重新下滑。</li></ul><div class="vf"><div class="ok"><b>✓ 验证</b>云外部收入增速连续两季守40%以上且利润率向18–20%爬；FCF单季转正或capex环比见顶；CMR同口径增速回升至5%以上；AI应用亏损环比收窄。</div><div class="no"><b>✕ 证伪</b>云增速跌破20%或利润率跌回10%以下；FCF流出继续扩大且再融资稀释；电商EBITA同比转负；真武V900量产推迟两个季度以上。</div></div></div><div class="kpis"><div class="kpi"><div class="n">+53%</div><div class="l">AI云与算力收入<br>FY27Q2同比</div></div><div class="kpi"><div class="n">14.5%</div><div class="l">云EBITA利润率<br>88.38亿+121%</div></div><div class="kpi"><div class="n">-344.7亿</div><div class="l">单季自由现金流<br>capex 504.8亿</div></div><div class="kpi"><div class="n">81.45港元</div><div class="l">12-18收盘<br>PE约12.6倍</div></div></div>
 <p class="src">来源：阿里巴巴集团2026年9月季度业绩公告（2026-11-19，官方PDF原文）；港交所9988行情（2026-12-18收盘81.45港元、市值16221.7亿港元、PE 12.57倍、股息率1.26%）；云市场份额Omdia/IDC转述（口径不一，标注区间）；3800亿三年投入为2025-02公司宣布。估值判断为本页自算，假设明示。</p>
 
 <nav class="toc"><a href="#sec-1">总览</a><a href="#sec-2">财务拆解</a><a href="#sec-3">AI云与算力</a><a href="#sec-4">电商</a><a href="#sec-5">投入强度</a><a href="#sec-6">治理与组织</a><a href="#sec-7">竞争格局</a><a href="#sec-8">估值</a><a href="#sec-9">风险清单</a><a href="#sec-10">验证与证伪</a><a href="#sec-11">数据缺口</a></nav><section class="rs"><h2 id="sec-1">总览</h2>
@@ -236,17 +251,17 @@ table.data th{color:#5f6368;font-weight:600;white-space:nowrap}
 
 </section><section class="rs"><h2 id="sec-2">1. 财务拆解：利润成色要分三层看</h2>
 <ul>
-<li>GAAP净利644.20亿元（+213%）含大额净投资收益，不是经营利润的真实增速；经营利润291.16亿（+443%）同样受去年即时零售大战低基数放大。</li>
+<li><strong>GAAP净利644.20亿元（+213%）含大额净投资收益</strong>，不是经营利润的真实增速；经营利润291.16亿（+443%）同样受去年即时零售大战低基数放大。</li>
 <li>最干净的口径是Non-GAAP净利199.09亿（+92%）与经调整EBITA 326.36亿（+260%，利润率12%，去年同期4%）——改善真实，但基数被2025年外卖大战打穿，不可线性外推。</li>
-<li>上半年口径更冷静：营收5404.72亿（+9%）、经调整EBITA 599.65亿（+25%）、Non-GAAP净利406.24亿（-7%）、FCF流出791.42亿（去年同期流出406.55亿）。单季爆发、半年平淡，说明Q2利润跳升含季节与基数因素。</li>
-<li>股权激励单季28.64亿、摊销6.56亿，是调整后EBITA与经营利润之间的主要差额——股东真实成本。</li>
+<li><strong>上半年口径更冷静</strong>：营收5404.72亿（+9%）、经调整EBITA 599.65亿（+25%）、Non-GAAP净利406.24亿（-7%）、FCF流出791.42亿（去年同期流出406.55亿）。单季爆发、半年平淡，说明Q2利润跳升含季节与基数因素。</li>
+<li><strong>股权激励单季28.64亿、摊销6.56亿</strong>，是调整后EBITA与经营利润之间的主要差额——股东真实成本。</li>
 </ul>
 
 </section><section class="rs"><h2 id="sec-3">2. AI云与算力：拐点已确认，定价权在形成</h2>
 <ul>
-<li>收入609.73亿（+53%，上季+45%量级加速）；外部客户+64%，剔除算力设备销售的外部经常性收入+67%——不是卖设备冲量，是订阅/按量付费的经常性收入在加速。</li>
-<li>AI相关产品收入179.18亿，连续13个季度三位数增长，占外部经常性收入约49%，年化运行率超100亿美元（管理层口径）。客户从AI实验室训练/推理扩散到互联网、汽车、具身智能、金融、生物科技。</li>
-<li>云EBITA 88.38亿（+121%）、利润率9%→14.5%：规模效应+自研芯片+算力紧缺定价三者叠加。管理层此前给出2030年外部云收入1000亿美元、利润率20%+的目标（目标非指引）。</li>
+<li><strong>收入609.73亿（+53%</strong>，上季+45%量级加速）；外部客户+64%，剔除算力设备销售的外部经常性收入+67%——不是卖设备冲量，是订阅/按量付费的经常性收入在加速。</li>
+<li><strong>AI相关产品收入179.18亿</strong>，连续13个季度三位数增长，占外部经常性收入约49%，年化运行率超100亿美元（管理层口径）。客户从AI实验室训练/推理扩散到互联网、汽车、具身智能、金融、生物科技。</li>
+<li><strong>云EBITA 88.38亿（+121%）、利润率9%→14.5%</strong>：规模效应+自研芯片+算力紧缺定价三者叠加。管理层此前给出2030年外部云收入1000亿美元、利润率20%+的目标（目标非指引）。</li>
 <li>全栈布局：平头哥真武M890超节点已放量（支持2万亿参数以上推理），下一代真武V900计划2027Q1商用；Qwen4-Max（2.4万亿参数MoE）11月发布；开源生态衍生模型数量全球领先（公司口径）。</li>
 <li>份额：中国云基础设施阿里云约36–37%居首（Omdia口径，华为约16–17%、腾讯约9%）；AI云份额领先，但MaaS调用量火山引擎占优（第三方口径）——「卖算力」领先、「卖模型调用」被字节追赶，是竞争的真实切面。</li>
 <li>定价：算力供不应求阶段云厂商掌握定价权，利润率扩张即证据；风险是供给释放后价格战重演2019–2023年云降价周期。</li>
@@ -254,25 +269,25 @@ table.data th{color:#5f6368;font-weight:600;white-space:nowrap}
 
 </section><section class="rs"><h2 id="sec-4">3. 电商：现金牛的利润在修复，增长不在</h2>
 <ul>
-<li>中国电商收入984.97亿（-5%），客户管理收入750.33亿（-5%，剔除新业务 contra 影响同口径+1%）——商家投放意愿仍弱，take rate提升空间被拼多多/抖音挤压。</li>
-<li>即时零售（淘宝闪购+盒马）收入587.57亿（+22%），单均亏损大幅收窄、客单价与非餐饮占比提升，是电商EBITA +243%的最大来源；但这是从大战亏损修复，不是新增利润池。</li>
-<li>国际电商257.23亿（-8%），速卖通受欧盟海关改革冲击，Trendyol增长部分对冲；全球批发142.60亿（+6%）利润强劲。</li>
+<li><strong>中国电商收入984.97亿（-5%）</strong>，客户管理收入750.33亿（-5%，剔除新业务 contra 影响同口径+1%）——商家投放意愿仍弱，take rate提升空间被拼多多/抖音挤压。</li>
+<li><strong>即时零售（淘宝闪购+盒马）收入587.57亿（+22%）</strong>，单均亏损大幅收窄、客单价与非餐饮占比提升，是电商EBITA +243%的最大来源；但这是从大战亏损修复，不是新增利润池。</li>
+<li><strong>国际电商257.23亿（-8%）</strong>，速卖通受欧盟海关改革冲击，Trendyol增长部分对冲；全球批发142.60亿（+6%）利润强劲。</li>
 <li>流量质量：88VIP约6600万（双位数增长）、闲鱼DAU +23%/支付单+29%、高德峰值DAU约3.7亿（10-01）——高价值用户与高频入口在加固，但淘宝主站GMV增速未披露，无法核实份额变化。</li>
 </ul>
 
 </section><section class="rs"><h2 id="sec-5">4. 投入强度：3800亿只是起点</h2>
 <ul>
-<li>2025-02宣布三年投入超3800亿元建云与AI硬件基础设施，超过去十年总和；管理层后续称将持续追加，2032年数据中心能耗规模较2022年提升10倍、超20GW（愿景口径）。</li>
+<li><strong>2025-02宣布三年投入超3800亿元建云与AI硬件基础设施</strong>，超过去十年总和；管理层后续称将持续追加，2032年数据中心能耗规模较2022年提升10倍、超20GW（愿景口径）。</li>
 <li>实际节奏：FY27Q2 capex 504.77亿（+60%），上半年FCF流出791亿。现金及流动投资4879亿是底气，但按当前烧钱速度，FCF转正时点取决于capex见顶时间，管理层电话会口径（媒体转述）：2027–2028年是投入最激进阶段，预计2028年下半年整体现金流转正。</li>
-<li>融资动作（媒体转述）：2025年两度发债、2026-08港股配售募资约800亿港元投AI——从自有现金投入转向外部融资，稀释与杠杆开始计入股东成本。</li>
-<li>回购单季仅2.21亿美元，与2023–2024年大额回购期不可同日而语：资本配置已全面转向AI投入，股东回报让位。</li>
+<li><strong>融资动作（媒体转述）</strong>：2025年两度发债、2026-08港股配售募资约800亿港元投AI——从自有现金投入转向外部融资，稀释与杠杆开始计入股东成本。</li>
+<li><strong>回购单季仅2.21亿美元</strong>，与2023–2024年大额回购期不可同日而语：资本配置已全面转向AI投入，股东回报让位。</li>
 </ul>
 
 </section><section class="rs"><h2 id="sec-6">5. 治理与组织</h2>
 <ul>
-<li>2026年6月季度起新分部结构：电商集团（国内+国际+盒马+菜鸟部分）、AI云与算力（云+平头哥）、AI实验室与应用（模型+千问App+QwenWork）、其他——组织向「AI+消费」双主线收拢，吴泳铭直管AI线。</li>
-<li>合伙人制度与同股不同权（9988为W股）不变，外部股东对资本配置的影响力有限；3800亿+追加投入的决策本质是管理层单边下注。</li>
-<li>蚂蚁集团为关联方非并表，金融科技利润不进报表；VIE结构与中概股审计/退市尾部风险为行业共性，不单独定价但压估值中枢。</li>
+<li><strong>2026年6月季度起新分部结构</strong>：电商集团（国内+国际+盒马+菜鸟部分）、AI云与算力（云+平头哥）、AI实验室与应用（模型+千问App+QwenWork）、其他——组织向「AI+消费」双主线收拢，吴泳铭直管AI线。</li>
+<li><strong>合伙人制度与同股不同权（9988为W股）不变</strong>，外部股东对资本配置的影响力有限；3800亿+追加投入的决策本质是管理层单边下注。</li>
+<li><strong>蚂蚁集团为关联方非并表</strong>，金融科技利润不进报表；VIE结构与中概股审计/退市尾部风险为行业共性，不单独定价但压估值中枢。</li>
 </ul>
 
 </section><section class="rs"><h2 id="sec-7">6. 竞争格局</h2>
@@ -286,10 +301,10 @@ table.data th{color:#5f6368;font-weight:600;white-space:nowrap}
 
 </section><section class="rs"><h2 id="sec-8">7. 估值：腰斩之后买的是什么</h2>
 <ul>
-<li>12-18收81.45港元，市值约1.62万亿港元，PE约12.6倍（港交所口径）、股息率1.26%；52周79.50–174.20港元，现价距高点-53%、贴近低点。</li>
-<li>现金及流动投资4879亿元约合市值三成（粗算，未扣债务）——下行有资产垫，上行靠云利润率与FCF转正的兑现节奏。</li>
-<li>分部粗算（本页假设）：电商EBITA年化约1550亿、云EBITA年化约350亿且+121%增长、AI应用年化亏损约420亿。若云利润率走向20%且收入保持40%+增速，云分部单独可支撑当前市值大半；若capex持续吞噬FCF，市场会继续按「投入无底洞」折价。</li>
-<li>价格带（本页判断）：70港元以下资产垫厚、赔率优；70–100港元合理区，靠验证点推进；100–130港元需FCF转正确认；130港元以上需云利润率20%兑现才配。</li>
+<li><strong>12-18收81.45港元</strong>，市值约1.62万亿港元，PE约12.6倍（港交所口径）、股息率1.26%；52周79.50–174.20港元，现价距高点-53%、贴近低点。</li>
+<li><strong>现金及流动投资4879亿元约合市值三成（粗算</strong>，未扣债务）——下行有资产垫，上行靠云利润率与FCF转正的兑现节奏。</li>
+<li><strong>分部粗算（本页假设）</strong>：电商EBITA年化约1550亿、云EBITA年化约350亿且+121%增长、AI应用年化亏损约420亿。若云利润率走向20%且收入保持40%+增速，云分部单独可支撑当前市值大半；若capex持续吞噬FCF，市场会继续按「投入无底洞」折价。</li>
+<li><strong>价格带（本页判断）</strong>：70港元以下资产垫厚、赔率优；70–100港元合理区，靠验证点推进；100–130港元需FCF转正确认；130港元以上需云利润率20%兑现才配。</li>
 </ul>
 
 </section><details class="fold" id="sec-9"><summary>8. 风险清单</summary>
@@ -309,7 +324,7 @@ table.data th{color:#5f6368;font-weight:600;white-space:nowrap}
 
 </section><details class="fold" id="sec-11"><summary>数据缺口</summary>
 <ul>
-<li>淘宝/天猫GMV与份额未披露；云客户数、续约率、单客户收入未披露；AI产品收入179.18亿的构成（API/算力租赁/软件）未拆分；真武芯片性能为公司口径无第三方基准；2030年1000亿美元云收入为管理层目标非指引；配售募资细节为媒体转述，未核公告原文；分部估值为本页粗算假设。</li>
+<li><strong>淘宝/天猫GMV与份额未披露</strong>；云客户数、续约率、单客户收入未披露；AI产品收入179.18亿的构成（API/算力租赁/软件）未拆分；真武芯片性能为公司口径无第三方基准；2030年1000亿美元云收入为管理层目标非指引；配售募资细节为媒体转述，未核公告原文；分部估值为本页粗算假设。</li>
 </ul>
 </details><p class="back"><a href="/research/">← 全部研究</a></p></article>
 </div></main>
