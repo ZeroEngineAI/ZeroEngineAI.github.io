@@ -197,7 +197,7 @@ function ask(text){
  .then(function(r){var rd=r.body.getReader(),dec=new TextDecoder(),buf='',txt='';
   function pump(){return rd.read().then(function(x){if(x.done){if(!txt)out.textContent='暂时没有结果，请重试。';return;}
    buf+=dec.decode(x.value,{stream:true});var lines=buf.split(String.fromCharCode(10));buf=lines.pop();
-   lines.forEach(function(l){if(l.indexOf('data:')===0){try{var d=JSON.parse(l.slice(5));if(d.delta&&d.delta.text){txt+=d.delta.text;out.textContent=txt;}}catch(e){}}});
+   lines.forEach(function(l){if(l.indexOf('data:')===0){try{var d=JSON.parse(l.slice(5));if(d.delta&&d.delta.text){txt+=d.delta.text;out.textContent=txt.replace(/\*\*/g,'').replace(/^#+ /gm,'');}}catch(e){}}});
    return pump();});}
   return pump();})
  .catch(function(){out.textContent='网络异常，请重试。';});
