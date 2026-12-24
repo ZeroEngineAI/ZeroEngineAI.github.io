@@ -181,11 +181,32 @@ footer p{margin:4px 0}
 <div class="dash">
 <h1>全球热点 · 上市公司营收拐点</h1>
 <p class="sub">每天早晚抓全球热点，落到<b>相关上市公司</b>，按证据离营收确认远近排序；深度调研拆公司。</p>
-<form class="searchbox" action="/chat/" method="get" role="search">
-<input type="text" name="q" placeholder="问问 ZeroEngineAI：今天热点落到哪家公司？" autocomplete="off" aria-label="问问 ZeroEngineAI">
+<form class="searchbox" id="askform" role="search">
+<input type="text" id="askq" name="q" placeholder="问问 ZeroEngineAI：今天热点落到哪家公司？" autocomplete="off" aria-label="问问 ZeroEngineAI">
 <button type="submit">提问</button>
 </form>
-<div class="chips"><a class="chip" href="/chat/?q=%E4%BB%8A%E5%A4%A9%E5%85%A8%E7%90%83%E7%83%AD%E7%82%B9%E5%AF%B9%E5%BA%94%E5%93%AA%E4%BA%9B%E4%B8%8A%E5%B8%82%E5%85%AC%E5%8F%B8">今天全球热点</a><a class="chip" href="/chat/?q=%E5%93%AA%E4%BA%9B%E4%B8%8A%E5%B8%82%E5%85%AC%E5%8F%B8%E6%9C%89%E8%90%A5%E6%94%B6%E7%88%86%E5%8F%91%E5%89%8D%E4%BF%A1%E5%8F%B7">营收爆发前信号</a><a class="chip" href="/chat/?q=%E4%BB%8A%E5%A4%A9%E5%9B%BD%E5%86%85%E7%83%AD%E7%82%B9%E5%AF%B9%E5%BA%94%E5%93%AA%E4%BA%9B%E4%B8%8A%E5%B8%82%E5%85%AC%E5%8F%B8">国内热点</a><a class="chip" href="/chat/?q=%E4%BB%8A%E5%A4%A9%E5%9B%BD%E9%99%85%E7%83%AD%E7%82%B9%E5%AF%B9%E5%BA%94%E5%93%AA%E4%BA%9B%E4%B8%8A%E5%B8%82%E5%85%AC%E5%8F%B8">国际热点</a></div>
+<div class="chips"><a class="chip" href="#" data-q="今天全球热点对应哪些上市公司">今天全球热点</a><a class="chip" href="#" data-q="哪些上市公司有营收爆发前信号">营收爆发前信号</a><a class="chip" href="#" data-q="今天国内热点对应哪些上市公司">国内热点</a><a class="chip" href="#" data-q="今天国际热点对应哪些上市公司">国际热点</a></div>
+<div id="askwrap" style="display:none"><p style="text-align:left;margin:12px 0 0"><a href="/" style="display:inline-block;background:#b91c1c;color:#fff;padding:8px 18px;border-radius:999px;font-weight:700;text-decoration:none">← 回主页</a></p><div id="askout" style="display:none;text-align:left;background:#fff;color:#111;border-radius:12px;padding:16px 18px;margin:14px 0;line-height:1.75;white-space:pre-wrap"></div></div>
+<script>
+(function(){
+var form=document.getElementById('askform'),q=document.getElementById('askq'),out=document.getElementById('askout');
+function ask(text){
+ if(!text.trim())return;
+ document.getElementById('askwrap').style.display='block';out.style.display='block';out.textContent='正在为你找最匹配的结果…';
+ fetch('https://chat.zeroengineai.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'user',content:text}],stream:true,tools:[{name:'deepseek_web_search'}]})})
+ .then(function(r){var rd=r.body.getReader(),dec=new TextDecoder(),buf='',txt='';
+  function pump(){return rd.read().then(function(x){if(x.done){if(!txt)out.textContent='暂时没有结果，请重试。';return;}
+   buf+=dec.decode(x.value,{stream:true});var lines=buf.split('
+');buf=lines.pop();
+   lines.forEach(function(l){if(l.indexOf('data:')===0){try{var d=JSON.parse(l.slice(5));if(d.delta&&d.delta.text){txt+=d.delta.text;out.textContent=txt;}}catch(e){}}});
+   return pump();});}
+  return pump();})
+ .catch(function(){out.textContent='网络异常，请重试。';});
+}
+form.addEventListener('submit',function(e){e.preventDefault();ask(q.value);});
+document.querySelectorAll('.chip[data-q]').forEach(function(c){c.addEventListener('click',function(e){e.preventDefault();q.value=c.getAttribute('data-q');ask(q.value);});});
+})();
+</script>
 </div>
 <div class="entries">
 <a class="entry" href="/hotspots/"><span class="n">27家</span><strong>上市公司热点榜</strong><span>订单/财报/产能证据排序，验证点+证伪</span></a>
