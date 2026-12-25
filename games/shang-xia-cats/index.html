@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>小商小夏 · 垫上大作战</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <style>
     :root {
       --background: #f6f4ef;
@@ -105,6 +106,11 @@
     .transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:150ms}
     .duration-200{transition-duration:200ms}.opacity-0{opacity:0}.opacity-25{opacity:.25}.opacity-100{opacity:1}
   .pointer-events-none{pointer-events:none}
+    /* 返回小猫游戏栏目 */
+    .back-games{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--foreground);font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap}
+    .back-games:hover{color:var(--primary)}
+    .more-games{display:none;width:100%;padding:8px 16px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--foreground);font-size:12px;font-weight:600;text-decoration:none;text-align:center}
+    .more-games.show{display:block}
   </style>
 </head>
 <body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
@@ -112,6 +118,7 @@
     <!-- Single Compact HUD Row -->
     <div class="flex flex-wrap items-center justify-between gap-x-2.5 gap-y-1.5 pb-2 border-b border-[var(--card-border)] text-xs">
       <div class="flex items-center gap-2.5 min-w-0">
+        <a class="back-games" href="/games/">← 小猫游戏</a>
         <div id="hud-hearts" class="flex items-center gap-0.5 select-none" aria-label="生命值"></div>
         <div class="flex items-center gap-1">
           <span class="text-[var(--muted-foreground)]">得分</span>
@@ -226,6 +233,7 @@
           >
             开始垫上玩耍
           </button>
+          <a id="more-games" class="more-games" href="/games/">更多小游戏 →</a>
 
           <p id="controls-hint" class="text-xs text-[var(--muted-foreground)]">
             滑动移动 · 按住分开站位 · 点击/空格双猫飞扑
@@ -265,6 +273,7 @@
       const statPhoto = document.getElementById('stat-photo');
       const statSync = document.getElementById('stat-sync');
       const btnStart = document.getElementById('btn-start');
+      const moreGames = document.getElementById('more-games');
       const controlsHint = document.getElementById('controls-hint');
 
       // ---------- Safe Storage ----------
@@ -798,6 +807,7 @@
           return;
         }
         overlay.classList.remove('opacity-0', 'pointer-events-none');
+        moreGames.classList.toggle('show', mode === 'gameover');
         if (mode === 'ready') {
           btnPause.classList.add('hidden');
           avatarDuo.classList.remove('hidden');
