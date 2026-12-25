@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>喵星扑小鱼 · 猫咪小游戏</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   
   <style>
     :root {
@@ -99,6 +100,12 @@
     body{max-width:none;margin:0!important;padding:0!important}
     body>div{height:100dvh;display:flex;flex-direction:column;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
     #stage-wrap{flex:1;min-height:0;height:auto}
+  .opacity-0{opacity:0}.pointer-events-none{pointer-events:none}
+    /* 返回小猫游戏栏目 */
+    .back-games{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--foreground);font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap}
+    .back-games:hover{color:var(--primary)}
+    .more-games{display:none;width:100%;padding:8px 16px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--foreground);font-size:12px;font-weight:600;text-decoration:none;text-align:center}
+    .more-games.show{display:block}
   </style>
 </head>
 <body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
@@ -106,6 +113,7 @@
     <!-- Compact HUD Bar -->
     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 pb-2 border-b border-[var(--card-border)] text-xs">
       <div class="flex items-center gap-3 min-w-0">
+        <a class="back-games" href="/games/">← 小猫游戏</a>
         <div id="hud-hearts" class="flex items-center gap-0.5 tracking-tight select-none" aria-label="生命值"></div>
         <div class="flex items-center gap-1.5">
           <span class="text-[var(--muted-foreground)]">得分</span>
@@ -198,6 +206,7 @@
           >
             开始玩耍
           </button>
+          <a id="more-games" class="more-games" href="/games/">更多小游戏 →</a>
           <p class="text-xs text-[var(--muted-foreground)]">
             操作：鼠标/手指滑动移动 · 点击或空格飞扑 · ←/→ 键
           </p>
@@ -236,6 +245,7 @@
       const statFish = document.getElementById('stat-fish');
       const statCombo = document.getElementById('stat-combo');
       const btnStart = document.getElementById('btn-start');
+      const moreGames = document.getElementById('more-games');
 
       // ---------- Cat Breeds ----------
       const COATS = [
@@ -533,6 +543,7 @@
           return;
         }
         overlay.classList.remove('opacity-0', 'pointer-events-none');
+        moreGames.classList.toggle('show', mode === 'gameover');
         if (mode === 'ready') {
           btnPause.classList.add('hidden');
           overlayTitle.textContent = '喵星扑小鱼';
@@ -1046,8 +1057,8 @@
 
         // Sun / Moon & Stars
         if (isLightTheme) {
-          const sunX = W - 64;
-          const sunY = 52;
+          const sunX = W - 56;
+          const sunY = 72;
           const glow = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, 54);
           glow.addColorStop(0, 'rgba(255, 226, 138, 0.95)');
           glow.addColorStop(0.45, 'rgba(255, 214, 128, 0.32)');

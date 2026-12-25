@@ -2,6 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>捏捏小猫</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
 html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#ffe9f3}
@@ -31,7 +32,10 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 #title{font-size:22px;font-weight:900;color:#e5488c}
 #final{font-size:44px;font-weight:900;color:#e5488c;line-height:1.1;margin:2px 0}
 #sub{font-size:14px;font-weight:700;color:#a06a92;margin-bottom:8px;line-height:1.6}
-#board{position:absolute;top:128px;left:50%;transform:translateX(-50%);width:min(248px,72vw);z-index:6;background:rgba(255,255,255,.9);border-radius:22px;padding:12px 16px 10px;box-shadow:0 8px 24px rgba(229,72,140,.22);pointer-events:none;transition:opacity .4s}
+#board{position:absolute;top:122px;left:50%;transform:translateX(-50%);width:min(330px,88vw);z-index:6;background:rgba(255,255,255,.88);border-radius:20px;padding:10px 14px 8px;box-shadow:0 8px 24px rgba(229,72,140,.22);pointer-events:none;transition:opacity .4s;display:grid;grid-template-columns:1fr 1fr;column-gap:8px}
+#board h3{grid-column:1/-1}
+#board .row{font-size:13px;padding:2px 4px;gap:5px}
+#board .row .rk{width:18px}
 #board h3{margin:0 0 6px;text-align:center;font-size:17px;color:#e5488c}
 .row{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:#7a3b69;padding:2.5px 6px;border-radius:10px}
 .row .rk{width:22px;text-align:center}
@@ -44,9 +48,11 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 #boardFinal{margin:2px 0 12px;text-align:left}
 #boardFinal .row{font-size:14px;padding:2px 8px}
 #again{display:block;width:100%;border:0;border-radius:99px;padding:16px;font-size:19px;font-weight:900;background:linear-gradient(135deg,#ff5f9e,#ff9a5a);color:#fff;cursor:pointer}
+#backGames{pointer-events:auto;align-self:flex-start;margin-top:4px;background:rgba(255,255,255,.88);color:#e5488c;font-size:13px;font-weight:900;padding:6px 10px;border-radius:99px;box-shadow:0 4px 14px rgba(229,72,140,.2);text-decoration:none;white-space:nowrap}
+#savePoster,#moreGames{display:block;width:100%;margin-top:10px;border:2px solid #ffb8d4;border-radius:99px;padding:12px;font-size:16px;font-weight:900;background:#fff;color:#e5488c;cursor:pointer;text-align:center;text-decoration:none}
 </style></head><body>
 <div id="app">
- <div id="top"><div><div id="score">0</div><div id="lv">Lv.1 奶白小猫</div><div id="lvBarWrap"><div id="lvBar"></div></div></div><div id="time">30</div></div>
+ <div id="top"><div><div id="score">0</div><div id="lv">Lv.1 奶白小猫</div><div id="lvBarWrap"><div id="lvBar"></div></div></div><a id="backGames" href="/games/">← 小猫游戏</a><div id="time">30</div></div>
  <div id="barWrap"><div id="bar"></div></div>
  <div id="hint"><span class="t">👆 点猫捏一捏，长按放大招！</span></div>
  <div id="board"></div><div id="rankChip"></div><div id="combo"></div><div id="rankToast"><span class="t" id="rankToastT"></span></div>
@@ -54,7 +60,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
  <canvas id="cv"></canvas>
  <div id="over"><div id="card"><canvas id="cardCv" width="280" height="280"></canvas>
  <div id="title"></div><div id="final">0</div><div id="sub"></div><div id="boardFinal"></div>
- <button id="again">再来一局</button></div></div>
+ <button id="again">再来一局</button><button id="savePoster" type="button">保存海报图片</button><a id="moreGames" href="/games/">更多小游戏 →</a></div></div>
 </div>
 <script>
 const $=id=>document.getElementById(id),app=$('app'),cv=$('cv'),ctx=cv.getContext('2d');
@@ -628,5 +634,19 @@ function release(){if(!charging)return;charging=false;
 app.addEventListener('pointerup',release);
 app.addEventListener('pointercancel',release);
 $('again').addEventListener('click',reset);
+$('savePoster').addEventListener('click',()=>{try{
+ const pc=document.createElement('canvas');pc.width=900;pc.height=1600;const g=pc.getContext('2d');
+ const gr=g.createLinearGradient(0,0,0,1600);gr.addColorStop(0,'#fff5f9');gr.addColorStop(.55,'#ffe0ee');gr.addColorStop(1,'#e3d4ff');
+ g.fillStyle=gr;g.fillRect(0,0,900,1600);g.textAlign='center';
+ g.fillStyle='#e5488c';g.font='900 64px -apple-system,"PingFang SC",sans-serif';g.fillText('捏捏小猫',450,150);
+ cat(g,450,620,300,LEVELS[level],'happy',1,1,false);
+ g.font='900 54px -apple-system,"PingFang SC",sans-serif';g.fillText($('title').textContent,450,1080);
+ g.fillStyle='#7a3b69';g.font='900 120px -apple-system,"PingFang SC",sans-serif';g.fillText(score+' 分',450,1230);
+ g.font='700 40px -apple-system,"PingFang SC",sans-serif';g.fillStyle='#a06a92';
+ g.fillText('捏了 '+pinches+' 下 · 最高 '+maxCombo+' 连击',450,1320);
+ g.fillText('最终形态 Lv.'+(level+1)+' '+LEVELS[level].name+' · 第 '+myRank()+' 名',450,1390);
+ g.font='700 34px -apple-system,"PingFang SC",sans-serif';g.fillText('zeroengineai.com/games/',450,1500);
+ const a=document.createElement('a');a.download='nie-nie-poster.png';a.href=pc.toDataURL('image/png');a.click();
+}catch(e){}});
 reset();loop();
 </script></body></html>
