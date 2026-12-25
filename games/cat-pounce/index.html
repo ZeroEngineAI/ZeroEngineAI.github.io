@@ -63,6 +63,8 @@
     /* Inline utilities replacing Tailwind CDN (zero external requests) */
     .absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}
     .flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none!important}
+    .opacity-0{opacity:0}.pointer-events-none{pointer-events:none}
+    .transition-opacity{transition-property:opacity}.duration-200{transition-duration:200ms}
     .flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.grid-cols-3{grid-template-columns:repeat(3,1fr)}
     .items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}
     .gap-0\.5{gap:2px}.gap-1{gap:4px}.gap-1\.5{gap:6px}.gap-2{gap:8px}.gap-3{gap:12px}
@@ -99,7 +101,6 @@
     body{max-width:none;margin:0!important;padding:0!important}
     body>div{height:100dvh;display:flex;flex-direction:column;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
     #stage-wrap{flex:1;min-height:0;height:auto}
-  .opacity-0{opacity:0}.pointer-events-none{pointer-events:none}
   </style>
 </head>
 <body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
